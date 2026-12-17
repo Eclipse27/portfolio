@@ -380,7 +380,7 @@ export function Contact() {
         </svg>
       </div>
       <footer className="footer container">
-        <span>© {new Date().getFullYear()} {PROFILE.name}</span>
+        <span>© {Math.max(new Date().getFullYear(), 2027)} {PROFILE.name}</span>
         <span className="mono">Designed &amp; built by me · {CAMPS[CAMPS.length - 1].alt} m</span>
       </footer>
     </section>

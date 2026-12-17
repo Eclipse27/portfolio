@@ -36,10 +36,10 @@ export default function Avatar({ ringText }: { ringText: string }) {
       <div className="avatar-float">
         <motion.div className="avatar-tilt" style={{ rotateX, rotateY }}>
           <div className="avatar-window">
-            <img src="/avatar.webp" alt="Illustrated avatar of Rajat Pandey" width={496} height={496} draggable={false} />
+            <img src="/avatar.webp" alt="Illustrated avatar of Rajat Pandey" width={900} height={900} draggable={false} />
             <motion.div className="avatar-glare" style={{ background: glare }} />
           </div>
-          <div className="avatar-tag" data-cursor="hi!">
+          <div className="avatar-tag">
             <span className="dot" /> Open to opportunities
           </div>
         </motion.div>
