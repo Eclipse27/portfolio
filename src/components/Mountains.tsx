@@ -17,7 +17,7 @@ function Layer({ l, i, scroll, mouse }: { l: (typeof LAYERS)[number]; i: number;
   const y = useTransform(scroll, [0, 800], [0, 800 * l.depth * 0.6]);
   const x = useTransform(mouse, [-1, 1], [-l.mx, l.mx]);
   return (
-    <motion.svg className="ridge" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" style={{ y, x, zIndex: i }}
+    <motion.svg className="ridge" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" style={{ y, x, zIndex: i }}
       initial={{ opacity: 0, translateY: 60 }} animate={{ opacity: 1, translateY: 0 }}
       transition={{ duration: 1.4, delay: 0.15 * i, ease: [0.22, 1, 0.36, 1] }}>
       <defs>

@@ -148,12 +148,12 @@ main { position: relative; z-index: 2; }
 .alt-climber { position: absolute; left: 50%; margin: -9px 0 0 -9px; color: var(--glacier); filter: drop-shadow(0 0 8px rgba(143,211,255,0.7)); }
 
 /* ---------- Hero ---------- */
-.hero { position: relative; min-height: 100svh; display: flex; align-items: center; overflow: hidden; padding: 120px 0 200px; }
+.hero { --ridge-h: clamp(210px, 38vh, 430px); position: relative; min-height: 100svh; display: flex; align-items: center; overflow: hidden; padding: 128px 0 calc(var(--ridge-h) * 0.62); }
 .hero::before { content: ''; position: absolute; z-index: 10; left: 0; top: 0; width: 60%; height: 100%; background: radial-gradient(ellipse at 20% 50%, rgba(5,9,19,0.55), transparent 65%); pointer-events: none; }
 .range { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-.ridge { position: absolute; left: -3%; bottom: 0; width: 106%; height: 46%; }
+.ridge { position: absolute; left: -3%; bottom: 0; width: 106%; height: var(--ridge-h); }
 .range-mist { position: absolute; inset: auto 0 0 0; height: 30%; background: linear-gradient(to top, var(--night) 10%, rgba(7,16,31,0)); z-index: 10; }
-.hero-inner { position: relative; z-index: 11; display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 40px; margin-top: -10vh; }
+.hero-inner { position: relative; z-index: 11; display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 40px; }
 .hero-copy { text-shadow: 0 2px 30px rgba(5,9,19,0.6); }
 .hero-chip { display: inline-flex; align-items: center; gap: 12px; padding: 7px 14px; border-radius: 999px; background: rgba(207,232,245,0.07); border: 1px solid var(--line); font-size: 13px; color: var(--ink-2); backdrop-filter: blur(8px); }
 .chip-sep { width: 4px; height: 4px; border-radius: 50%; background: var(--aurora); box-shadow: 0 0 8px var(--aurora); }
@@ -342,8 +342,7 @@ main { position: relative; z-index: 2; }
 }
 @media (max-width: 860px) {
   body { font-size: 16px; }
-  .hero { padding: 100px 0 150px; }
-  .ridge { height: 26%; }
+  .hero { --ridge-h: clamp(150px, 24vh, 230px); padding: 110px 0 calc(var(--ridge-h) * 0.7); }
   .hero::before { width: 100%; }
   .hero-inner { grid-template-columns: 1fr; text-align: left; margin-top: 0; gap: 50px; }
   .avatar-wrap { width: min(330px, 78vw); order: -1; }
