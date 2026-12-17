@@ -1,3 +1,4 @@
+import SoundToggle from './SoundToggle';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import { useState } from 'react';
 import { CAMPS, PROFILE } from '../data';
@@ -19,7 +20,7 @@ export default function Nav({ active }: { active: string }) {
   return (
     <motion.header className={`nav${scrolled ? ' scrolled' : ''}`} animate={{ y: hidden ? -110 : 0 }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>
-      <a href="#home" className="nav-logo" data-cursor="top" aria-label="Back to top">
+      <a href="#home" className="nav-logo" data-cursor="top" aria-label="RP, back to top">
         <svg viewBox="0 0 40 40" aria-hidden>
           <path d="M3 34 L16 12 L22 22 L27 15 L37 34 Z" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
           <path d="M16 12 L19.2 17.4 L16.6 16.6 L14 18.2 Z" fill="currentColor" />
@@ -34,6 +35,7 @@ export default function Nav({ active }: { active: string }) {
           </a>
         ))}
       </nav>
+      <SoundToggle />
       <a className="btn btn-ice nav-cta" href={`mailto:${PROFILE.email}`} data-cursor="say hi">Let’s talk</a>
       <button className={`nav-burger${open ? ' open' : ''}`} onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
         <span /><span />

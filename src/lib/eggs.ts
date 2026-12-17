@@ -7,6 +7,7 @@ export const SECRETS = [
   { id: 'blizzard', hint: 'Type the word “snow” anywhere on the page.' },
   { id: 'konami', hint: '↑ ↑ ↓ ↓ ← → ← → B A' },
   { id: 'crevasse', hint: 'Help the stranded climbers across the crevasse in the About section.' },
+  { id: 'avalanche', hint: 'Scroll down really, really fast.' },
   { id: 'skier', hint: 'Score 500 or more in the ski game.' },
 ] as const;
 export type SecretId = (typeof SECRETS)[number]['id'];

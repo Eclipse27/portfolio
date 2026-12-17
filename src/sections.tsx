@@ -9,11 +9,14 @@ import Mountains from './components/Mountains';
 import { Reveal, SectionHead, ease } from './components/Reveal';
 import { ACHIEVEMENTS, CAMPS, JOURNEY, PROFILE, PROJECTS, SKILLS, type Project } from './data';
 import { hash, ridgePath } from './lib/ridge';
+import { caseForProject } from './cases';
+import { describe, joke, useWeather } from './lib/weather';
 
 const alt = (id: string) => CAMPS.find((c) => c.id === id)!.alt;
 
 /* ---------------- Hero ---------------- */
 export function Hero() {
+  const weather = useWeather();
   const words = `Hi, I’m ${PROFILE.firstName}.`.split(' ');
   let n = 0;
   return (
@@ -23,6 +26,7 @@ export function Hero() {
         <div className="hero-copy">
           <motion.div className="hero-chip" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.6 }}>
             <span className="mono">BASE · {CAMPS[0].alt} m</span><span className="chip-sep" />{PROFILE.location}
+            {weather && <span className="chip-weather" title={`Live in Chennai right now: ${describe(weather.code)}. ${joke(weather.temp)}`}>{weather.temp}°C</span>}
           </motion.div>
           <h1 className="hero-title" aria-label={`Hi, I’m ${PROFILE.firstName}.`}>
             {words.map((w, wi) => (
@@ -282,6 +286,7 @@ function PeakCard({ p, i }: { p: Project; i: number }) {
         <p>{p.summary}</p>
         <div className="peak-stack">{p.stack.map((s) => <span key={s}>{s}</span>)}</div>
         <div className="peak-links">
+          {caseForProject(p.name) && <a href={`/projects/${caseForProject(p.name)!.slug}`} className="peak-case" data-cursor="read">Case study <Arrow /></a>}
           {p.repo && <a href={p.repo} target="_blank" rel="noreferrer" data-cursor="code">Code <Arrow /></a>}
           {p.live && <a href={p.live} target="_blank" rel="noreferrer" data-cursor="visit">Live <Arrow /></a>}
         </div>
@@ -425,6 +430,7 @@ export function Contact() {
       <footer className="footer container">
         <span>© {Math.max(new Date().getFullYear(), 2027)} {PROFILE.name}</span>
         <span className="footer-links">
+          <button onClick={() => emit('egg:terminal')} data-cursor="~">Terminal <kbd>~</kbd></button>
           <button onClick={() => emit('egg:panel')} data-cursor="psst">Secrets <SecretCount /></button>
           <span className="mono">Designed &amp; built by me · {CAMPS[CAMPS.length - 1].alt} m</span>
         </span>

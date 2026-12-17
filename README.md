@@ -15,7 +15,11 @@ My personal portfolio, built around one idea: **scrolling is a climb.** You star
 - **Summit:** contact links, with little climbers walking up the peak and one waving by the flag.
 - **Ski Run:** a small ski game.
 - **Crevasse rig:** hold the Field Notes card to lower a ladder for the stranded climbers. Let go too early and they fall.
-- **8 hidden secrets:** see the "Secrets" button in the footer.
+- **Case studies:** `/projects/nourishnet` and `/projects/fraudlens` (content in [`src/cases.ts`](src/cases.ts)).
+- **Terminal:** press `~` anywhere (or the footer button). Try `help`.
+- **Sound:** wind and snow-crunch ambience, made with the Web Audio API, off by default.
+- **Avalanche:** spin the scroll wheel really fast.
+- **9 hidden secrets:** see the "Secrets" button in the footer.
 
 ## Stack
 

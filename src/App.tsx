@@ -1,6 +1,8 @@
 import Lenis from 'lenis';
 import { useEffect, useState } from 'react';
 import Altimeter from './components/Altimeter';
+import Avalanche from './components/Avalanche';
+import Terminal from './components/Terminal';
 import Cursor from './components/Cursor';
 import EasterEggs from './components/EasterEggs';
 import Toasts from './components/Toasts';
@@ -41,6 +43,8 @@ export default function App() {
       <Nav active={active} />
       <Altimeter active={active} />
       <EasterEggs />
+      <Avalanche />
+      <Terminal />
       <Toasts />
       <main>
         <Hero />

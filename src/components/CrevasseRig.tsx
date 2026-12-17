@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { toast, unlock } from '../lib/eggs';
+import { thud } from '../lib/sound';
 
 /* The Field Notes card hangs from a rope that runs over a pulley to a ladder.
    Lift (press and hold) the card and the rope slackens, so the ladder drops across
@@ -93,6 +94,7 @@ export default function CrevasseRig({ children }: { children: ReactNode }) {
 
       if (!S.outcome && S.guys.some((g) => g.s === 'fall')) {
         settle('doom');
+        thud();
         toast('The crevasse claims another…', 'You let go too early. The climbers will try again.');
         S.resetAt = now + 3400;
       }
@@ -171,7 +173,7 @@ export default function CrevasseRig({ children }: { children: ReactNode }) {
         )}
       </svg>
       <div className="rig-card" data-cursor={S.holding ? 'Hold…' : 'Lift'} role="button" tabIndex={0}
-        aria-label="Field notes. Press and hold to lower the ladder for the climbers."
+        aria-describedby="rig-note"
         style={{ transform: `translateY(${-S.lift}px)` }}
         onPointerDown={hold} onPointerUp={drop} onPointerCancel={drop} onLostPointerCapture={drop}
         onKeyDown={(e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); S.holding = true; } }}
@@ -179,7 +181,7 @@ export default function CrevasseRig({ children }: { children: ReactNode }) {
         onContextMenu={(e) => e.preventDefault()}>
         {children}
       </div>
-      <p className="rig-note mono">
+      <p className="rig-note mono" id="rig-note">
         {outcome === 'doom' ? '☠ The crevasse is hungry. Try again…'
           : outcome === 'safe' ? '✓ Everyone made it across. Well held.'
           : '⚠ Hold this card until every climber has crossed. Let go early and something ominous happens…'}

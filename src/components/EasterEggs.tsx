@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, lazy, Suspense } from 'react';
 import { SECRETS, emit, foundSecrets, toast, unlock } from '../lib/eggs';
-import SkiGame from './SkiGame';
+const SkiGame = lazy(() => import('./SkiGame'));
 
 const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
 
@@ -18,7 +18,7 @@ export default function EasterEggs() {
       '%c\n        /\\\n       /  \\    /\\\n      /    \\  /  \\\n     /  /\\  \\/    \\\n    /__/  \\__\\_____\\\n',
       'color:#8fd3ff;font-family:monospace;font-size:12px',
     );
-    console.log('%cHey, fellow developer 👋  Psst: type "snow" on the page, try the Konami code, or type "ski".', 'color:#7cf5c8;font-size:13px');
+    console.log('%cHey, fellow developer 👋  Psst: press ~ for a terminal, type "snow" or "ski" on the page, or try the Konami code.', 'color:#7cf5c8;font-size:13px');
 
     let seq: string[] = [], buf = '';
     const onKey = (e: KeyboardEvent) => {
@@ -31,7 +31,7 @@ export default function EasterEggs() {
         document.documentElement.classList.add('quake');
         setTimeout(() => document.documentElement.classList.remove('quake'), 900);
         emit('snow:burst');
-        unlock('konami', 'AVALANCHE! 🏔️', 'Old-school cheat code accepted.');
+        unlock('konami', 'Cheat code accepted 🎮', 'The whole mountain shook. Old-school move.');
       }
       if (e.key.length === 1) {
         buf = (buf + e.key.toLowerCase()).slice(-12);
@@ -58,7 +58,7 @@ export default function EasterEggs() {
 
   return (
     <>
-      <AnimatePresence>{game && <SkiGame onClose={closeGame} />}</AnimatePresence>
+      <Suspense fallback={null}><AnimatePresence>{game && <SkiGame onClose={closeGame} />}</AnimatePresence></Suspense>
       <AnimatePresence>
         {panel && (
           <motion.div className="secrets" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }}>
