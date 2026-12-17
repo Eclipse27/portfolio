@@ -47,7 +47,7 @@ export function Hero() {
             <Socials />
           </motion.div>
         </div>
-        <Avatar ringText={`${PROFILE.name.toUpperCase()} • ${PROFILE.tagline.toUpperCase().replace('.', '')}`} />
+        <Avatar ringText="ALWAYS BUILDING • LEARNING • EXPLORING • DEPLOYING • " />
       </div>
       <motion.a href="#about" className="scroll-cue" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2 }} data-cursor="go">
         <span className="mono">Start the climb</span>
