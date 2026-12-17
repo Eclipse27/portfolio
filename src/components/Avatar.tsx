@@ -21,7 +21,7 @@ export default function Avatar({ ringText }: { ringText: string }) {
     if (pokes.current.length >= 5) {
       pokes.current = [];
       setAnim('spin');
-      unlock('poke', 'Hey! That tickles 😄', 'Five pokes. Rajat did a backflip.');
+      unlock('poke', 'STOP IT!! 🔫', 'Five pokes. Rajat did a backflip.');
     } else setAnim('wobble');
     setTimeout(() => setAnim(''), 900);
   };
