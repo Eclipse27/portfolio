@@ -88,7 +88,7 @@ export function About() {
         </div>
         <Reveal delay={0.15}>
           <div className="trail-sign" data-cursor="">
-            <div className="sign-top"><span className="mono">FIELD NOTES</span><span className="mono">N 30°·E 79°</span></div>
+            <div className="sign-top"><span className="mono">FIELD NOTES</span><span className="mono">N 12°49′ · E 80°02′</span></div>
             {PROFILE.quickFacts.map((f) => (
               <div className="sign-row" key={f.k}><span>{f.k}</span><strong>{f.v}</strong></div>
             ))}
@@ -148,8 +148,10 @@ function Flag() {
 const GEAR_ICONS: Record<string, React.ReactNode> = {
   0: <path d="M8 6 3 12l5 6M16 6l5 6-5 6M14 4l-4 16" />,
   1: <><rect x="3" y="4" width="18" height="14" rx="2" /><path d="M3 9h18M8 21h8" /></>,
-  2: <><ellipse cx="12" cy="6" rx="8" ry="3" /><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" /></>,
-  3: <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z" />,
+  2: <path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z" />,
+  3: <><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></>,
+  4: <><ellipse cx="12" cy="6" rx="8" ry="3" /><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" /></>,
+  5: <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z" />,
 };
 
 export function Skills() {
@@ -160,7 +162,7 @@ export function Skills() {
         {SKILLS.map((g, gi) => (
           <Reveal key={g.group} delay={gi * 0.08} className="gear-card">
             <div className="gear-head">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{GEAR_ICONS[gi % 4]}</svg>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{GEAR_ICONS[gi % 6]}</svg>
               <h3>{g.group}</h3>
               <span className="mono muted">{String(g.items.length).padStart(2, '0')}</span>
             </div>

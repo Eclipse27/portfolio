@@ -1,25 +1,28 @@
-// All portfolio content lives here. Replace placeholders with real details.
+// All portfolio content lives here.
 
 export const PROFILE = {
-  name: 'Your Name',
-  firstName: 'Your',
-  role: 'Software Developer',
+  name: 'Rajat Pandey',
+  firstName: 'Rajat',
+  role: 'Cloud & Full-Stack Developer',
   tagline: 'Always climbing.',
   intro:
-    'I build things for the web and beyond. I like hard problems, cold mornings and the view after a long climb.',
-  location: 'India',
-  email: 'you@example.com',
-  github: 'https://github.com/your-username',
-  linkedin: 'https://www.linkedin.com/in/your-profile',
+    'I build full-stack, machine-learning and AWS-deployed systems, from insurance fraud detection to fair food-rescue routing. Final-year CSE (Cloud Computing) at SRM, class of 2027.',
+  location: 'Chennai, India',
+  email: 'rajatpandey27119@gmail.com',
+  github: 'https://github.com/Eclipse27',
+  linkedin: 'https://www.linkedin.com/in/rajat-pandey-343b9428b',
   resumeUrl: '/resume.pdf',
   about: [
-    'Placeholder: a few lines about who you are, what you study or work on, and what you care about.',
-    'Placeholder: a second paragraph with your strongest achievement or the kind of problems you enjoy solving.',
+    'I’m a final-year B.Tech Computer Science student at SRM Institute of Science and Technology, specializing in Cloud Computing. I like projects where software meets a real problem: food that gets wasted while people go hungry, farms that lose connectivity, insurance claims that hide fraud.',
+    'Most of what I build sits where cloud, data and the web overlap: React and Next.js on the front, FastAPI and Node.js behind it, machine-learning models in the middle, and AWS underneath. I’m an AWS Academy Graduate and co-authored a paper on smart-home energy forecasting presented at IDCIoT 2026.',
+    'Outside the code, I’m happiest somewhere cold and high. Mountains taught me the same thing projects do: you get to the top one steady step at a time.',
   ],
   quickFacts: [
-    { k: 'Based in', v: 'India' },
-    { k: 'Currently', v: 'Placeholder' },
-    { k: 'Focus', v: 'Placeholder' },
+    { k: 'Based in', v: 'Chennai, India' },
+    { k: 'Studying', v: 'B.Tech CSE (Cloud), SRM' },
+    { k: 'Graduating', v: '2027' },
+    { k: 'Certified', v: 'AWS Academy Graduate' },
+    { k: 'Speaks', v: 'English · Hindi · Tamil' },
   ],
 };
 
@@ -32,16 +35,22 @@ export type JourneyItem = {
 };
 
 export const JOURNEY: JourneyItem[] = [
-  { title: 'Role title', org: 'Company / College', period: '2025 – Present', place: 'City', text: 'Placeholder: what you did and the impact it had.' },
-  { title: 'Role title', org: 'Company', period: '2024', place: 'City', text: 'Placeholder: what you did and the impact it had.' },
-  { title: 'Started the climb', org: 'College', period: '2023', place: 'City', text: 'Placeholder: degree and specialization.' },
+  { title: 'NourishNet, major project', org: 'SRM IST', period: 'Nov 2026', place: 'Chennai', text: 'Took the PAPS idea further into a full food-rescue platform: surplus prediction, NGO demand forecasting, fairness-driven allocation (PAPS 2.0) and perishability-aware vehicle routing, with a FastAPI backend and a Next.js web app.' },
+  { title: 'FraudLens AI on AWS', org: 'Project', period: 'Oct – Nov 2026', text: 'Designed and deployed a fraud-detection platform across S3, API Gateway, Elastic Beanstalk and 11 DynamoDB tables, with XGBoost, Logistic Regression and Isolation Forest behind an 11-point claim verification engine.' },
+  { title: 'AWS Academy Graduate', org: 'Cloud Foundations', period: 'Mar 2026', text: 'Certified in AWS cloud foundations, after earning Career Essentials in Generative AI (Microsoft & LinkedIn) and Cisco Networking Basics in 2025.' },
+  { title: 'Published at IDCIoT 2026', org: 'Co-author', period: 'Feb 2026', text: '“Energy Consumption Forecasting in Smart Homes: A Scalable Machine Learning Approach”, presented at the 4th International Conference on Intelligent Data Communication Technologies and IoT.' },
+  { title: 'Feedify', org: 'Project', period: 'Jan – Jun 2026', text: 'AI food redistribution tested on 50,033 real donor records across 14 cities and 500 NGOs. Designed the PAPS allocation algorithm, improving fairness by 17.3% with zero loss in throughput.' },
+  { title: 'Energy forecasting pipeline', org: 'Project', period: 'Oct – Dec 2025', text: 'Forecasting on 100,000 records from 500 households; benchmarked Random Forest, XGBoost, SVR and LSTM. The work became my first research paper.' },
+  { title: 'Started the climb', org: 'SRM IST, Kattankulathur', period: '2023', place: 'Chennai', text: 'Began B.Tech in Computer Science and Engineering with a specialization in Cloud Computing. CGPA 8.46 / 10.' },
 ];
 
 export const SKILLS: { group: string; items: string[] }[] = [
-  { group: 'Languages', items: ['JavaScript', 'TypeScript', 'Python', 'Java', 'C++'] },
-  { group: 'Frontend', items: ['React', 'Next.js', 'HTML', 'CSS'] },
-  { group: 'Backend', items: ['Node.js', 'Express', 'PostgreSQL', 'MongoDB'] },
-  { group: 'Tools', items: ['Git', 'GitHub', 'Docker', 'Vercel', 'Linux'] },
+  { group: 'Languages', items: ['Python', 'JavaScript', 'TypeScript', 'SQL', 'C'] },
+  { group: 'Web & Frameworks', items: ['React', 'Next.js', 'Node.js', 'Express', 'FastAPI', 'REST APIs', 'JWT Auth', 'Tailwind CSS', 'HTML', 'CSS'] },
+  { group: 'Cloud & DevOps', items: ['AWS EC2', 'S3', 'API Gateway', 'Elastic Beanstalk', 'DynamoDB', 'IAM', 'CloudWatch', 'SNS', 'Boto3', 'Docker', 'Terraform', 'Git'] },
+  { group: 'Data & ML', items: ['Pandas', 'scikit-learn', 'XGBoost', 'Gradient Boosting', 'Random Forest', 'Isolation Forest', 'K-Means', 'LSTM', 'Jupyter'] },
+  { group: 'Databases', items: ['PostgreSQL', 'Supabase', 'MySQL', 'MongoDB', 'DynamoDB', 'SQLite'] },
+  { group: 'Fundamentals', items: ['Data Structures', 'Algorithms', 'OOP', 'WebSockets'] },
 ];
 
 export type Project = {
@@ -54,17 +63,66 @@ export type Project = {
   highlight?: string;
 };
 
+const GH = 'https://github.com/Eclipse27';
+
 export const PROJECTS: Project[] = [
-  { name: 'Project One', summary: 'Placeholder: one or two lines about what this project does and why it matters.', stack: ['React', 'Node.js'], source: 'resume', repo: '#', live: '#', highlight: 'Placeholder metric' },
-  { name: 'Project Two', summary: 'Placeholder: one or two lines about what this project does and why it matters.', stack: ['Python', 'FastAPI'], source: 'resume', repo: '#' },
-  { name: 'Project Three', summary: 'Placeholder: a good project found on GitHub.', stack: ['TypeScript'], source: 'github', repo: '#' },
-  { name: 'Project Four', summary: 'Placeholder: a good project found on GitHub.', stack: ['Java'], source: 'github', repo: '#' },
+  {
+    name: 'FraudLens AI',
+    summary: 'Insurance fraud detection and claim verification, deployed on AWS. React on S3, FastAPI through API Gateway and Elastic Beanstalk, 11 DynamoDB tables with an offline JSON fallback, and an 11-point clinical claim verification engine.',
+    stack: ['FastAPI', 'React', 'XGBoost', 'AWS', 'DynamoDB', 'Boto3'],
+    source: 'resume', repo: `${GH}/fraudlens-ai`, highlight: '550 claims audited · 3 ML models',
+  },
+  {
+    name: 'NourishNet',
+    summary: 'My major project: an intelligent food-rescue system that predicts surplus, forecasts NGO demand, tracks perishability and routes vehicles so food reaches people fairly and in time. QR hand-offs and a full custody chain.',
+    stack: ['Next.js', 'FastAPI', 'PostgreSQL', 'OR-Tools', 'Docker', 'Playwright'],
+    source: 'resume', repo: `${GH}/NourishNet`, live: 'https://nourishnet-delta.vercel.app', highlight: '9 test scenarios · 0.974 fairness',
+  },
+  {
+    name: 'Feedify',
+    summary: 'AI-driven food redistribution tested on 50,033 real donor records across 14 Indian cities and 500 NGOs. A Gradient Boosting model predicts surplus, and PAPS (Perishability-Aware Priority Score) allocates it fairly.',
+    stack: ['Python', 'Next.js', 'Supabase', 'scikit-learn', 'K-Means'],
+    source: 'resume', repo: `${GH}/feedify`, highlight: 'R² 0.849 · fairness +17.3%',
+  },
+  {
+    name: 'Smart-Home Energy Forecasting',
+    summary: 'End-to-end forecasting on 100,000 records from 500 households, 45 engineered features narrowed to 32, and four models benchmarked on a time-aware split. Published at IDCIoT 2026.',
+    stack: ['Python', 'Random Forest', 'XGBoost', 'LSTM', 'SQLite'],
+    source: 'resume', repo: `${GH}/Energy_Consumption_Forecasting`, highlight: 'Published · MAE 0.43 kWh',
+  },
+  {
+    name: 'SmartKhet',
+    summary: 'Fog-computing irrigation for rural farms with unreliable internet. Local fog nodes decide when to run pumps in about 4 ms, keep working through outages, and sync to the cloud when the connection returns.',
+    stack: ['FastAPI', 'React', 'TypeScript', 'WebSockets', 'SQLite'],
+    source: 'github', repo: `${GH}/SmartKhet`, highlight: '~4.2 ms local decisions · 17 tests',
+  },
+  {
+    name: 'TrackIndia',
+    summary: 'Live flight and train tracking for India on animated maps. Positions, speed, altitude and ETAs stream over WebSockets every few seconds, with station timelines and delay alerts.',
+    stack: ['React', 'Node.js', 'Socket.io', 'Leaflet', 'Express'],
+    source: 'github', repo: `${GH}/TrackIndia`,
+  },
+  {
+    name: 'Smart Product Search',
+    summary: 'E-commerce search and recommendations where MySQL does the heavy lifting: full-text relevance ranking, JSON attribute filters on indexed generated columns, stored procedures, views and triggers.',
+    stack: ['MySQL 8', 'Node.js', 'Express', 'React', 'Tailwind'],
+    source: 'github', repo: `${GH}/smart-product-search-engine`,
+  },
+  {
+    name: 'HealthPulse',
+    summary: 'Application health monitoring with alerts. Schedules HTTP checks against services, records uptime and latency, and raises alerts on downtime, with JWT auth and a React dashboard. Team project.',
+    stack: ['Express', 'Prisma', 'React', 'Docker', 'Terraform'],
+    source: 'github', repo: `${GH}/HealthPulse`,
+  },
 ];
 
 export const ACHIEVEMENTS: string[] = [
-  'Placeholder achievement one',
-  'Placeholder achievement two',
-  'Placeholder achievement three',
+  'Co-author, IDCIoT 2026 research paper',
+  'AWS Academy Graduate: Cloud Foundations',
+  'SharpAIthon by Sharpsys: reached Round 2',
+  'Google Cloud Agentic AI Day participant',
+  'Codenex DayZero Hackathon participant',
+  'Career Essentials in Generative AI (Microsoft & LinkedIn)',
 ];
 
 // Each section is a "camp" on the climb, with the altitude shown on the altimeter.
