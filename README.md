@@ -1,32 +1,34 @@
-# React + TypeScript + Vite
+# Rajat Pandey · Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+My personal portfolio, built around one idea: **scrolling is a climb.** You start at base camp at night under the northern lights, and you reach the summit at sunrise.
 
-Currently, two official plugins are available:
+**Live:** https://portfolio-xi-liart-19.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What's inside
 
-## React Compiler
+- **Night-to-sunrise sky:** the sky slowly changes from night to dawn as you scroll, with stars, northern lights and a rising sun.
+- **Interactive snow:** falling snow that swirls away from your cursor, plus a trail of ice crystals behind it.
+- **Altimeter:** a height meter on the left that rises from 1,200 m to 6,200 m as you scroll. Click it to jump between sections.
+- **Mountain range:** layered mountains that move as you scroll and with your mouse. Each project card also gets its own one-of-a-kind ridge.
+- **Avatar:** an illustrated avatar that tilts toward your cursor in 3D.
+- **Sections:** Journey (a trail that draws itself), Skills, Projects (with a filter), and Resume (typed reveal, then an in-page PDF viewer).
+- **Summit:** contact links, with little climbers walking up the peak and one waving by the flag.
+- **Ski Run:** a small ski game.
+- **7 hidden secrets:** see the "Secrets" button in the footer.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Stack
 
-## Expanding the Oxlint configuration
+React 19 · TypeScript · Vite · Framer Motion · Lenis · plain CSS · Canvas 2D
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Run locally
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Build with `npm run build`; the output in `dist/` is a static site.
+
+## Editing content
+
+All text, projects, skills and the journey live in [`src/data.ts`](src/data.ts). The resume is `public/resume.pdf` and the avatar is `public/avatar.webp`.
