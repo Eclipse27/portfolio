@@ -14,7 +14,8 @@ My personal portfolio, built around one idea: **scrolling is a climb.** You star
 - **Sections:** Journey (a trail that draws itself), Skills, Projects (with a filter), and Resume (typed reveal, then an in-page PDF viewer).
 - **Summit:** contact links, with little climbers walking up the peak and one waving by the flag.
 - **Ski Run:** a small ski game.
-- **7 hidden secrets:** see the "Secrets" button in the footer.
+- **Crevasse rig:** hold the Field Notes card to lower a ladder for the stranded climbers. Let go too early and they fall.
+- **8 hidden secrets:** see the "Secrets" button in the footer.
 
 ## Stack
 

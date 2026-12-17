@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'fra
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Avatar from './components/Avatar';
 import Climbers from './components/Climbers';
+import CrevasseRig from './components/CrevasseRig';
 import { Hidden } from './components/EasterEggs';
 import { SECRETS, emit, foundSecrets } from './lib/eggs';
 import Mountains from './components/Mountains';
@@ -103,7 +104,8 @@ export function About() {
           {PROFILE.about.map((p, i) => <Reveal key={i} delay={i * 0.1}><p>{p}</p></Reveal>)}
         </div>
         <Reveal delay={0.15}>
-          <div className="trail-sign" data-cursor="">
+          <CrevasseRig>
+          <div className="trail-sign">
             <div className="sign-top"><span className="mono">FIELD NOTES</span><span className="mono">N 12°49′ · E 80°02′</span></div>
             {PROFILE.quickFacts.map((f) => (
               <div className="sign-row" key={f.k}><span>{f.k}</span><strong>{f.v}</strong></div>
@@ -112,6 +114,7 @@ export function About() {
               <svg viewBox="0 0 120 30" aria-hidden><path d="M0 28 L20 10 L32 20 L50 4 L70 22 L84 12 L104 26 L120 18" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
             </div>
           </div>
+          </CrevasseRig>
         </Reveal>
       </div>
     </section>
