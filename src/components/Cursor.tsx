@@ -47,7 +47,7 @@ export default function Cursor() {
       <div ref={ring} className={`cursor-ring${active ? ' is-active' : ''}${label ? ' has-label' : ''}${down ? ' is-down' : ''}`} aria-hidden>
         <div className="cursor-ring-inner">{label && <span>{label}</span>}</div>
       </div>
-      <div ref={dot} className="cursor-dot" aria-hidden><div /></div>
+      <div ref={dot} className={`cursor-dot${label ? " hide" : ""}`} aria-hidden><div /></div>
     </>
   );
 }

@@ -1,6 +1,9 @@
 import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Avatar from './components/Avatar';
+import Climbers from './components/Climbers';
+import { Hidden } from './components/EasterEggs';
+import { SECRETS, emit, foundSecrets } from './lib/eggs';
 import Mountains from './components/Mountains';
 import { Reveal, SectionHead, ease } from './components/Reveal';
 import { ACHIEVEMENTS, CAMPS, JOURNEY, PROFILE, PROJECTS, SKILLS, type Project } from './data';
@@ -49,6 +52,19 @@ export function Hero() {
         </div>
         <Avatar ringText="ALWAYS BUILDING • LEARNING • EXPLORING • DEPLOYING • " />
       </div>
+      <Hidden id="yeti" className="yeti" title="You found the Yeti! 🦶" text="He’s shy, but he likes you.">
+        <svg viewBox="0 0 80 70" width="80" height="70">
+          <g className="yeti-body">
+            <path d="M14 70 C12 40 22 18 40 18 C58 18 68 40 66 70 Z" fill="#eef4fa" />
+            <path d="M14 46 C6 42 4 34 8 30 C12 34 14 38 18 40 Z M66 46 C74 42 76 34 72 30 C68 34 66 38 62 40 Z" fill="#e2ecf5" />
+            <path d="M26 30 C28 22 52 22 54 30 C54 40 26 40 26 30 Z" fill="#8fb3d6" />
+            <circle cx="34" cy="30" r="2.6" fill="#0b1730" /><circle cx="46" cy="30" r="2.6" fill="#0b1730" />
+            <path d="M35 36 Q40 39 45 36" stroke="#0b1730" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+            <path d="M24 20 l3 -6 l3 5 l3 -7 l3 6 l3 -6 l3 6 l3 -7 l3 6 l3 -5 l2 6" fill="#eef4fa" />
+          </g>
+          <path d="M0 70 C10 54 26 52 40 56 C54 52 70 54 80 70 Z" fill="#f5faff" />
+        </svg>
+      </Hidden>
       <motion.a href="#about" className="scroll-cue" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2 }} data-cursor="go">
         <span className="mono">Start the climb</span>
         <span className="cue-line"><span /></span>
@@ -157,6 +173,17 @@ const GEAR_ICONS: Record<string, React.ReactNode> = {
 export function Skills() {
   return (
     <section id="skills" className="section container">
+      <Hidden id="snowman" className="snowman" title="Snowman spotted ⛄" text="Rajat built him during a long compile.">
+        <svg viewBox="0 0 40 56" width="40" height="56">
+          <circle cx="20" cy="42" r="13" fill="#f5faff" /><circle cx="20" cy="22" r="9" fill="#f5faff" />
+          <rect x="13" y="6" width="14" height="5" rx="1" fill="#1b2333" /><rect x="15" y="0" width="10" height="8" rx="1" fill="#1b2333" />
+          <circle cx="17" cy="20" r="1.2" fill="#1b2333" /><circle cx="23" cy="20" r="1.2" fill="#1b2333" />
+          <path d="M20 23 L27 24.5 L20 25.5 Z" fill="#f08a3c" />
+          <path d="M12 30 C16 33 24 33 28 30 L28 33 C24 35 16 35 12 33 Z" fill="#e05d5d" />
+          <circle cx="20" cy="40" r="1.3" fill="#1b2333" /><circle cx="20" cy="46" r="1.3" fill="#1b2333" />
+          <path d="M8 36 L1 30 M32 36 L39 30" stroke="#6b4a33" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      </Hidden>
       <SectionHead alt={alt('skills')} kicker="Skills" title={<>What I <em>work with</em></>} />
       <div className="gear-grid">
         {SKILLS.map((g, gi) => (
@@ -198,6 +225,13 @@ export function Projects() {
   const tabs = [['all', 'All'], ['resume', 'Featured'], ['github', 'From GitHub']] as const;
   return (
     <section id="projects" className="section container">
+      <Hidden id="mitten" className="mitten" title="Lost mitten returned 🧤" text="Some climber’s fingers thank you.">
+        <svg viewBox="0 0 30 36" width="26" height="31">
+          <path d="M8 34 L8 14 C8 6 22 4 23 13 L24 22 C27 18 30 20 28 24 L23 31 L22 34 Z" fill="#e05d5d" />
+          <rect x="7" y="29" width="16" height="6" rx="1.5" fill="#f5faff" />
+          <path d="M11 12 L20 12 M11 17 L21 17 M11 22 L21 22" stroke="#b84545" strokeWidth="1.2" />
+        </svg>
+      </Hidden>
       <SectionHead alt={alt('projects')} kicker="Projects" title={<>Things I’ve <em>built</em></>} />
       <Reveal className="tabs">
         {tabs.map(([k, l]) => (
@@ -368,12 +402,18 @@ export function Contact() {
           <button className="btn btn-ghost lg" onClick={copy} data-cursor="copy">{copied ? 'Copied ✓' : 'Copy email'}</button>
         </Reveal>
         <Reveal delay={0.4}><Socials /></Reveal>
+        <Reveal delay={0.5}>
+          <button className="ski-cta" onClick={() => emit('egg:ski')} data-cursor="play">
+            <span>⛷️</span> Need a break? <strong>Ski back down</strong>
+          </button>
+        </Reveal>
       </div>
       <div className="summit-peak" aria-hidden>
         <motion.svg className="summit-flag" viewBox="0 0 40 60" style={{ y: flagY }}>
           <path d="M6 58V4" stroke="#F5FAFF" strokeWidth="2.5" strokeLinecap="round" />
           <path className="flag-cloth" d="M7 5h24l-6 7 6 7H7z" fill="#F4A86E" />
         </motion.svg>
+        <Climbers />
         <svg viewBox="0 0 1600 300" preserveAspectRatio="none">
           <path d="M0 300 L0 230 L300 170 L560 210 L800 40 L1040 200 L1300 160 L1600 230 L1600 300 Z" fill="#F2F7FC" />
           <path d="M800 40 L1040 200 L1300 160 L1600 230 L1600 300 L820 300 Z" fill="#D5E3F1" />
@@ -381,8 +421,22 @@ export function Contact() {
       </div>
       <footer className="footer container">
         <span>© {Math.max(new Date().getFullYear(), 2027)} {PROFILE.name}</span>
-        <span className="mono">Designed &amp; built by me · {CAMPS[CAMPS.length - 1].alt} m</span>
+        <span className="footer-links">
+          <button onClick={() => emit('egg:panel')} data-cursor="psst">Secrets <SecretCount /></button>
+          <span className="mono">Designed &amp; built by me · {CAMPS[CAMPS.length - 1].alt} m</span>
+        </span>
       </footer>
     </section>
   );
+}
+
+function SecretCount() {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    setN(foundSecrets().length);
+    const on = (e: Event) => setN((e as CustomEvent<string[]>).detail.length);
+    window.addEventListener('egg:found', on);
+    return () => window.removeEventListener('egg:found', on);
+  }, []);
+  return <span className="mono">{n}/{SECRETS.length}</span>;
 }

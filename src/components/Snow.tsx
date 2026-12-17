@@ -17,7 +17,8 @@ export default function Snow() {
     let flakes: Flake[] = [];
     const sparks: Spark[] = [];
     const mouse = { x: -999, y: -999, px: -999, py: -999, vx: 0 };
-    let wind = 0, t = 0, raf = 0;
+    let wind = 0, t = 0, raf = 0, storm = 0;
+    let extra: Flake[] = [];
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -44,6 +45,18 @@ export default function Snow() {
       }
     };
     const onLeave = () => { mouse.x = mouse.y = -999; };
+    // easter-egg effects
+    const onBurst = () => {
+      for (let i = 0; i < 320; i++) { const f = newFlake(false); f.y = -Math.random() * h * 0.8; f.vy *= 3; f.r *= 1.4; extra.push(f); }
+    };
+    const onBlizzard = () => { storm = 600; onBurst(); };
+    const onPuff = () => {
+      const px = mouse.x > -900 ? mouse.x : w / 2, py = mouse.y > -900 ? mouse.y : h / 2;
+      for (let i = 0; i < 36; i++) {
+        const a = Math.random() * Math.PI * 2, v = 1 + Math.random() * 3;
+        sparks.push({ x: px, y: py, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0, max: 50 + Math.random() * 30, r: 3 + Math.random() * 3, rot: Math.random() * 3 });
+      }
+    };
 
     const drawCrystal = (s: Spark, a: number) => {
       ctx.save();
@@ -60,7 +73,8 @@ export default function Snow() {
 
     const tick = () => {
       t += 1;
-      wind += ((Math.sin(t / 400) * 0.3 + mouse.vx * 0.002) - wind) * 0.02;
+      if (storm > 0) storm--;
+      wind += ((Math.sin(t / 400) * 0.3 + mouse.vx * 0.002 + (storm > 0 ? 4.5 : 0)) - wind) * 0.02;
       mouse.vx *= 0.9;
       ctx.clearRect(0, 0, w, h);
       for (const f of flakes) {
@@ -79,6 +93,13 @@ export default function Snow() {
         ctx.beginPath(); ctx.fillStyle = `rgba(240,248,255,${f.o})`;
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
       }
+      for (let i = extra.length - 1; i >= 0; i--) {
+        const f = extra[i];
+        f.x += wind * 1.4 + Math.sin(t / 40 + f.ph) * 0.4; f.y += f.vy;
+        if (f.y > h + 10) { if (storm > 0) { f.y = -10; f.x = Math.random() * w; } else { extra.splice(i, 1); continue; } }
+        if (f.x > w + 10) f.x = -10;
+        ctx.beginPath(); ctx.fillStyle = `rgba(240,248,255,${f.o})`; ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+      }
       for (let i = sparks.length - 1; i >= 0; i--) {
         const s = sparks[i];
         s.life++; s.x += s.vx; s.y += s.vy;
@@ -93,12 +114,18 @@ export default function Snow() {
     window.addEventListener('resize', resize);
     window.addEventListener('pointermove', onMove);
     document.addEventListener('pointerleave', onLeave);
+    window.addEventListener('snow:burst', onBurst);
+    window.addEventListener('snow:blizzard', onBlizzard);
+    window.addEventListener('snow:puff', onPuff);
     raf = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onMove);
       document.removeEventListener('pointerleave', onLeave);
+      window.removeEventListener('snow:burst', onBurst);
+      window.removeEventListener('snow:blizzard', onBlizzard);
+      window.removeEventListener('snow:puff', onPuff);
     };
   }, []);
 
