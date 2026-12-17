@@ -23,6 +23,9 @@ export default function SkiGame({ onClose }: { onClose: () => void }) {
     const keys = { l: false, r: false };
     const trail: { x: number; y: number }[] = [];
     const score = () => Math.floor(dist / 10) + bonus;
+    let hi = Number(localStorage.getItem('rp-ski-best') || 0);
+    let last = Number(localStorage.getItem('rp-ski-last') || 0);
+    let newBest = false;
 
     const reset = () => {
       x = W / 2; vx = 0; speed = 3; dist = 0; bonus = 0; obs = []; trail.length = 0; target = null;
@@ -105,7 +108,11 @@ export default function SkiGame({ onClose }: { onClose: () => void }) {
       if (state === 'crash') {
         crashT++;
         const s = score();
-        if (crashT === 1 && s > Number(localStorage.getItem('rp-ski-best') || 0)) { localStorage.setItem('rp-ski-best', String(s)); setBest(s); }
+        if (crashT === 1) {
+          last = s; localStorage.setItem('rp-ski-last', String(s));
+          newBest = s > hi;
+          if (newBest) { hi = s; localStorage.setItem('rp-ski-best', String(s)); setBest(s); }
+        }
       }
 
       ctx.strokeStyle = 'rgba(80,110,150,0.35)'; ctx.lineWidth = 2;
@@ -119,13 +126,20 @@ export default function SkiGame({ onClose }: { onClose: () => void }) {
 
       ctx.fillStyle = '#0b1730'; ctx.font = '600 16px "JetBrains Mono", monospace'; ctx.textAlign = 'left';
       ctx.fillText(`${score()} pts`, 16, 28);
+      ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(11,23,48,0.6)';
+      ctx.fillText(`🏆 best ${Math.max(hi, state === 'run' ? score() : 0)}`, W - 16, 28);
       ctx.textAlign = 'center';
       if (state !== 'run') {
-        ctx.fillStyle = 'rgba(8,18,38,0.72)'; ctx.fillRect(0, H / 2 - 60, W, 120);
+        ctx.fillStyle = 'rgba(8,18,38,0.72)'; ctx.fillRect(0, H / 2 - 66, W, 140);
         ctx.fillStyle = '#eaf3fb'; ctx.font = '700 30px "Bricolage Grotesque Variable", sans-serif';
-        ctx.fillText(state === 'ready' ? 'Ski Run' : 'Wipeout!', W / 2, H / 2 - 12);
+        ctx.fillText(state === 'ready' ? 'Ski Run' : newBest ? 'New high score! 🏆' : 'Wipeout!', W / 2, H / 2 - 16);
         ctx.font = '500 15px "Inter Tight Variable", sans-serif';
-        ctx.fillText(state === 'ready' ? 'Dodge trees and rocks, grab ❄ and flags. Press Space or tap to start.' : `You scored ${score()}. Press Space or tap to go again.`, W / 2, H / 2 + 22);
+        ctx.fillText(state === 'ready' ? 'Dodge trees and rocks, grab ❄ and flags. Press Space or tap to start.' : `You scored ${score()}. Press Space or tap to go again.`, W / 2, H / 2 + 16);
+        ctx.font = '600 14px "JetBrains Mono", monospace'; ctx.fillStyle = '#ffd166';
+        const info = state === 'ready'
+          ? (hi ? `High score ${hi}${last ? ` · last run ${last}` : ''}` : 'No high score yet. Set one!')
+          : newBest ? `Previous best beaten. New record: ${hi}` : `High score ${hi}`;
+        ctx.fillText(info, W / 2, H / 2 + 48);
       }
       raf = requestAnimationFrame(loop);
     };
