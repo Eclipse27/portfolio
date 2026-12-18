@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://portfolio-xi-liart-19.vercel.app/sitemap.xml
+Sitemap: https://rajatpandey27.vercel.app/sitemap.xml

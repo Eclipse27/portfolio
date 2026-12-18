@@ -2,7 +2,7 @@
 
 My personal portfolio, built around one idea: **scrolling is a climb.** You start at base camp at night under the northern lights, and you reach the summit at sunrise.
 
-**Live:** https://portfolio-xi-liart-19.vercel.app
+**Live:** https://rajatpandey27.vercel.app
 
 ## What's inside
 
