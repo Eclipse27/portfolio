@@ -1,15 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 <defs>
-<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1d1f"/><stop offset="1" stop-color="#0c0c0d"/></linearGradient>
-<radialGradient id="sun" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#ff9a3c"/><stop offset="1" stop-color="#c8501b"/></radialGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2147"/><stop offset="1" stop-color="#060d1c"/></linearGradient>
+<linearGradient id="peak" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#7cf5c8"/></linearGradient>
 </defs>
 <rect width="64" height="64" rx="15" fill="url(#bg)"/>
-<circle cx="38" cy="19" r="10.5" fill="url(#sun)"/>
-<path d="M9 33 L24.5 18 L30 23.5 L37.5 13.5 L55 33 L50.5 33 L37.5 18.8 L31.5 27 L24.5 22.4 L13.5 33 Z" fill="#f2efe9"/>
-<g transform="skewX(-14) translate(14.5 0)" stroke-linejoin="round" fill="none">
-  <path d="M14 56 V38.6 H22.5 a4.7 4.7 0 0 1 0 9.4 H16.6" stroke="#f2efe9" stroke-width="4.6"/>
-  <path d="M33 56 V38.6 H41.6 a4.7 4.7 0 0 1 0 9.4 H35.4" stroke="#f2efe9" stroke-width="4.6"/>
-</g>
-<path d="M21.6 46 L26.6 46 L30.6 56 L25.4 56 Z" fill="#f2efe9"/>
-<path d="M25.4 56 L30.6 56 L33.2 63 Z" fill="#e8651f"/>
+<path d="M8 24 L22 8 L29 16 L36 9 L56 24 Z" fill="url(#peak)"/>
+<path d="M22 8 L26.3 12.9 L23 12 L19.6 14.4 Z M36 9 L40.6 12.5 L37.6 12 L34.4 13.5 Z" fill="#fff"/>
+<path transform="translate(13.00 53) scale(0.03170)" d="M69 0V-660H350Q405 -660 450.0 -651.5Q495 -643 529.5 -626.5Q564 -610 588.0 -586.5Q612 -563 624.0 -532.5Q636 -502 636 -465Q636 -430 625.0 -402.0Q614 -374 591.5 -353.0Q569 -332 535.0 -319.0Q501 -306 456 -300V-285Q513 -279 544.5 -259.5Q576 -240 593.0 -208.0Q610 -176 623 -131L661 0H482L453 -121Q444 -161 428.5 -183.0Q413 -205 389.0 -213.5Q365 -222 329 -222H230V0ZM230 -341H339Q400 -341 434.0 -365.0Q468 -389 468 -440Q468 -490 437.0 -514.0Q406 -538 343 -538H230Z M835 -181V-305H982Q1047 -305 1079.0 -332.0Q1111 -359 1111 -423Q1111 -479 1081.5 -508.0Q1052 -537 988 -537H835V-660H993Q1057 -660 1108.5 -645.0Q1160 -630 1197.0 -600.5Q1234 -571 1253.5 -525.5Q1273 -480 1273 -419Q1273 -341 1237.5 -288.0Q1202 -235 1132.5 -208.0Q1063 -181 959 -181ZM717 0V-660H878V0Z" fill="#ffffff"/>
 </svg>
