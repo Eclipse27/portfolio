@@ -39,7 +39,7 @@ export const JOURNEY: JourneyItem[] = [
   { title: 'FraudLens AI on AWS', org: 'Project', period: 'Oct – Nov 2026', text: 'Designed and deployed a fraud-detection platform across S3, API Gateway, Elastic Beanstalk and 11 DynamoDB tables, with XGBoost, Logistic Regression and Isolation Forest behind an 11-point claim verification engine.' },
   { title: 'AWS Academy Graduate', org: 'Cloud Foundations', period: 'Mar 2026', text: 'Certified in AWS cloud foundations, after earning Career Essentials in Generative AI (Microsoft & LinkedIn) and Cisco Networking Basics in 2025.' },
   { title: 'Published at IDCIoT 2026', org: 'Co-author', period: 'Feb 2026', text: '“Energy Consumption Forecasting in Smart Homes: A Scalable Machine Learning Approach”, presented at the 4th International Conference on Intelligent Data Communication Technologies and IoT.' },
-  { title: 'Feedify', org: 'Project', period: 'Jan – Jun 2026', text: 'AI food redistribution tested on 50,033 real donor records across 14 cities and 500 NGOs. Designed the PAPS allocation algorithm, improving fairness by 17.3% with zero loss in throughput.' },
+  { title: 'Feedify', org: 'Project', period: 'Jan – Jun 2026', text: 'Simulated food redistribution using 30,000 synthetic donor records across 14 Indian cities and 500 NGOs. My PAPS algorithm distributed the same amount of food more evenly than random allocation.' },
   { title: 'Energy forecasting pipeline', org: 'Project', period: 'Oct – Dec 2025', text: 'Forecasting on 100,000 records from 500 households; benchmarked Random Forest, XGBoost, SVR and LSTM. The work became my first research paper.' },
   { title: 'Started the climb', org: 'SRM IST, Kattankulathur', period: '2023', place: 'Chennai', text: 'Began B.Tech in Computer Science and Engineering with a specialization in Cloud Computing. CGPA 8.46 / 10.' },
 ];
@@ -80,9 +80,9 @@ export const PROJECTS: Project[] = [
   },
   {
     name: 'Feedify',
-    summary: 'AI-driven food redistribution tested on 50,033 real donor records across 14 Indian cities and 500 NGOs. A Gradient Boosting model predicts surplus, and PAPS (Perishability-Aware Priority Score) allocates it fairly.',
+    summary: 'Feedify uses Gradient Boosting to predict surplus and PAPS to allocate food among 500 NGOs. In tests with 30,000 synthetic donor records across 14 Indian cities, PAPS reduced the Gini coefficient by 17.3% compared with random allocation.',
     stack: ['Python', 'Next.js', 'Supabase', 'scikit-learn', 'K-Means'],
-    source: 'resume', repo: `${GH}/feedify`, highlight: 'R² 0.849 · fairness +17.3%',
+    source: 'resume', repo: `${GH}/feedify`, highlight: 'R² 0.849 · Gini 0.725 → 0.600',
   },
   {
     name: 'Smart-Home Energy Forecasting',
