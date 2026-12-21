@@ -23,7 +23,7 @@ My personal portfolio, built around one idea: **scrolling is a climb.** You star
 
 ## Stack
 
-React 19 · TypeScript · Vite · Framer Motion · Lenis · plain CSS · Canvas 2D
+React 19 · TypeScript · Vite · Framer Motion · Lenis · plain CSS · Canvas 2D.
 
 ## Run locally
 
