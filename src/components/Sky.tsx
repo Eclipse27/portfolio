@@ -4,9 +4,9 @@ import { useMemo } from 'react';
 /* Fixed sky behind everything: night + aurora at the base, sunrise at the summit. */
 export default function Sky() {
   const { scrollYProgress: p } = useScroll();
-  const top = useTransform(p, [0, 0.45, 0.8, 1], ['#050913', '#081226', '#1B1A3A', '#3B2C55']);
-  const mid = useTransform(p, [0, 0.45, 0.8, 1], ['#0A1630', '#10234A', '#4A3A6A', '#B8667A']);
-  const bottom = useTransform(p, [0, 0.45, 0.8, 1], ['#132A4D', '#1A3563', '#9C6280', '#F4A86E']);
+  const top = useTransform(p, [0, 0.45, 0.8, 1], ['#0e0c0e', '#181217', '#29191e', '#54312b']);
+  const mid = useTransform(p, [0, 0.45, 0.8, 1], ['#2d1e20', '#332120', '#61352c', '#bd6943']);
+  const bottom = useTransform(p, [0, 0.45, 0.8, 1], ['#bc7752', '#593933', '#ba6250', '#ffd898']);
   const bg = useTransform([top, mid, bottom] as never, ([t, m, b]: string[]) => `linear-gradient(180deg, ${t} 0%, ${m} 55%, ${b} 100%)`);
   const auroraOpacity = useTransform(p, [0, 0.35, 0.65], [0.9, 0.55, 0]);
   const starsOpacity = useTransform(p, [0, 0.6, 0.9], [1, 0.7, 0]);
@@ -26,6 +26,7 @@ export default function Sky() {
 
   return (
     <motion.div className="sky" style={{ background: bg }} aria-hidden>
+      <motion.div className="crescent" style={{ opacity: starsOpacity }} />
       <motion.div className="stars" style={{ opacity: starsOpacity }}>
         {stars.map((st, i) => (
           <span key={i} style={{ left: `${st.x}%`, top: `${st.y}%`, width: st.s, height: st.s, animationDelay: `${st.d}s` }} />

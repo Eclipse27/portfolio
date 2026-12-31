@@ -1,5 +1,6 @@
 // Tiny event hub for easter eggs: toasts, secrets found, snow effects and the ski game.
 export const SECRETS = [
+  { id: 'passage', hint: 'Travel here from the other world.' },
   { id: 'yeti', hint: 'Something big and furry hides behind the mountains at base camp.' },
   { id: 'snowman', hint: 'Someone built a snowman near the skills.' },
   { id: 'mitten', hint: 'A climber dropped a mitten among the projects.' },

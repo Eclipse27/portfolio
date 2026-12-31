@@ -68,9 +68,9 @@ const GH = 'https://github.com/Eclipse27';
 export const PROJECTS: Project[] = [
   {
     name: 'FraudLens AI',
-    summary: 'Insurance fraud detection and claim verification, deployed on AWS. React on S3, FastAPI through API Gateway and Elastic Beanstalk, 11 DynamoDB tables with an offline JSON fallback, and an 11-point clinical claim verification engine.',
+    summary: 'I deployed the React frontend on S3 and the FastAPI backend on Elastic Beanstalk behind API Gateway. Eleven DynamoDB tables supported the audit workflow, with a local JSON fallback. The AWS deployment is now offline.',
     stack: ['FastAPI', 'React', 'XGBoost', 'AWS', 'DynamoDB', 'Boto3'],
-    source: 'resume', repo: `${GH}/fraudlens-ai`, highlight: '550 claims audited · 3 ML models',
+    source: 'resume', repo: `${GH}/fraudlens-ai`, highlight: '550 synthetic claims audited · 3 ML models',
   },
   {
     name: 'NourishNet',

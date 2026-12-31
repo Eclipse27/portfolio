@@ -108,13 +108,13 @@ export const CASES: Case[] = [
       { v: '11-point', k: 'claim verification engine' },
       { v: '3 models', k: 'XGBoost · Logistic Regression · Isolation Forest' },
       { v: '550', k: 'synthetic claims audited across 3 hospitals' },
-      { v: '13 / 13', k: 'live API checks passed on AWS' },
+      { v: '13 / 13', k: 'API checks passed during AWS testing' },
     ],
     problem: [
       'Insurers check claims by hand, usually after paying, and only sample a small share. Hospital records live in separate systems, so the same patient admitted at two hospitals looks like two people. Simple rules such as “flag anything over ₹50,000” bury reviewers in false alarms.',
       'An ML risk score alone is not enough either: a reviewer needs to know why a claim is suspicious before rejecting it.',
     ],
-    approach: 'Two pillars working together: machine-learning models score how risky a claim looks, and a deterministic audit engine checks the paper trail and explains what is wrong.',
+    approach: 'The models score each claim. A separate rules engine checks the paper trail and explains the flags. My focus was deploying and monitoring the application on AWS.',
     flow: [
       { label: 'Frontend', nodes: ['React dashboard', 'Patient registry', 'Claim verification report'] },
       { label: 'AWS edge', nodes: ['S3 static site', 'API Gateway (HTTP API)'] },
@@ -150,8 +150,8 @@ export const CASES: Case[] = [
     },
     honest: [
       'All patient and claim data is synthetic: 3 demo hospitals and 60 medicine monographs. No real health data is used.',
-      'It runs on a single instance with no load balancer or multi-AZ setup. That is fine for a demo, not for production.',
-      'The S3 website endpoint is plain HTTP, because there is no CloudFront in front of it yet.',
+      'The AWS demo is now offline. I used one instance without a load balancer or multi-AZ setup, which left a single point of failure.',
+      'The original S3 website used HTTP. A production version would need HTTPS.',
     ],
     next: ['CloudFront with HTTPS in front of the frontend', 'FHIR / HL7 ingestion from hospital systems', 'OCR on scanned bills with Amazon Textract', 'ABHA (Ayushman Bharat) patient IDs'],
   },

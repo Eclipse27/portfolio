@@ -8,7 +8,7 @@ export default function Cursor() {
   const [label, setLabel] = useState('');
   const [active, setActive] = useState(false);
   const [down, setDown] = useState(false);
-  const [enabled] = useState(() => typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches);
+  const [enabled] = useState(() => typeof window !== 'undefined' && window.matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches);
 
   useEffect(() => {
     if (!enabled) return;
@@ -27,7 +27,10 @@ export default function Cursor() {
       if (ring.current) ring.current.style.transform = `translate(${r.x}px, ${r.y}px)`;
       raf = requestAnimationFrame(loop);
     };
-    const dn = () => setDown(true), up = () => setDown(false);
+    const dn = () => {
+      setDown(true);
+      window.dispatchEvent(new Event('snow:puff'));
+    }, up = () => setDown(false);
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerdown', dn);
     window.addEventListener('pointerup', up);
@@ -45,6 +48,9 @@ export default function Cursor() {
   return (
     <>
       <div ref={ring} className={`cursor-ring${active ? ' is-active' : ''}${label ? ' has-label' : ''}${down ? ' is-down' : ''}`} aria-hidden>
+        <svg viewBox="-24 -24 48 48" className="ice-ring" fill="none" stroke="currentColor">
+          {[0,60,120,180,240,300].map(a => <path key={a} transform={`rotate(${a})`} d="M0 -5V-23M-4-18L0-14 4-18M-3-12L0-9 3-12M0-17L14.72-8.5" />)}
+        </svg>
         <div className="cursor-ring-inner">{label && <span>{label}</span>}</div>
       </div>
       <div ref={dot} className={`cursor-dot${label ? " hide" : ""}`} aria-hidden><div /></div>

@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <title>Rajat Pandey</title>
-  <rect width="64" height="64" rx="15" fill="#071526"/>
+  <rect width="64" height="64" rx="15" fill="#1a1410"/>
   <g transform="translate(2 0) skewX(-7)" fill-rule="evenodd">
-    <path fill="#f5fbff" d="M8 16h13c8 0 12 4 12 11 0 5-2.5 8.5-7 10l8 11H23l-7-11v11H8zm8 7v8h5a4 4 0 0 0 0-8z"/>
-    <path fill="#78f5ca" d="M36 16h12c8 0 12 4 12 11.5S55 39 48 39h-4v9h-8zm8 7v9h4a4.5 4.5 0 0 0 0-9z"/>
+    <path fill="#ffedd9" d="M8 16h13c8 0 12 4 12 11 0 5-2.5 8.5-7 10l8 11H23l-7-11v11H8zm8 7v8h5a4 4 0 0 0 0-8z"/>
+    <path fill="#ffbc70" d="M36 16h12c8 0 12 4 12 11.5S55 39 48 39h-4v9h-8zm8 7v9h4a4.5 4.5 0 0 0 0-9z"/>
   </g>
 </svg>

@@ -1,0 +1,147 @@
+/* RP–27. A separate, small display face leaves the reading copy selectable. */
+@font-face{font-family:RP27;src:url(fonts/RP27.woff) format('woff');font-style:normal;font-weight:700;font-display:swap}
+:root{
+ --print:RP27,Title,sans-serif;
+ --tint:color-mix(in srgb,var(--amber) 35%,var(--bg));
+ --dust:color-mix(in srgb,var(--amber) 12%,transparent);
+ --dustLight:color-mix(in srgb,var(--amber) 18%,transparent);
+ --trace:color-mix(in srgb,var(--amber) 44%,transparent);
+ --mesh:radial-gradient(circle at 1px 1px,var(--dust) 1px,transparent 1.35px) 0 0/24px 24px;
+ --glow:color-mix(in srgb,var(--amber) 9%,transparent);
+ --soft:#c8bfb7;
+}
+body{letter-spacing:-.011em}
+h1,.section h2,.section h3,#contact h2,#personal h3,#archive h3,#caseTitle,#features h3,.sceneText h2,#overlay h2,.sleeve>p,#sim h3,.settings h3,#collection h3,#welcome h2{
+ font-family:var(--print);font-weight:700;letter-spacing:-.028em;line-height:1.12;
+ font-kerning:none;font-synthesis:none
+}
+h1{font-size:clamp(4rem,min(9.25vw,14.2vh),9.5rem);line-height:1.03;letter-spacing:-.031em;margin:.12em 0 .235em -.05em;text-shadow:0 .035em #afa093,.039em .074em #482a15,0 .045em .3em #fc90400b}
+h1>span{white-space:nowrap}
+h1 .period{text-shadow:none;width:.165em;height:.165em;line-height:1;font-size:inherit;color:transparent;overflow:hidden;vertical-align:baseline;box-shadow:0 .035em var(--tint);margin-left:.048em}
+h1 .period:after{content:none}
+.intro .copy h2{font-family:DM,sans-serif;font-weight:700;font-size:clamp(1.15rem,2.04vw,2.1rem);letter-spacing:-.036em;line-height:1.24}
+.copy p{letter-spacing:-.012em;line-height:1.58;max-width:min(93%,45ch)}
+.btn{letter-spacing:-.015em}
+nav{font-family:Mono,monospace;font-size:.91rem;letter-spacing:-.025em}
+.footline a,.shortTour,.tools button{letter-spacing:-.012em}
+.section h2{font-size:clamp(2.4rem,4.9vw,5.1rem);text-shadow:0 .048em var(--tint);margin-left:-.05em}
+.section h3,#archive h3,#personal h3{font-size:clamp(1.65rem,2.45vw,2.65rem)}
+.section .event h3,#repair h3{font-family:DM,sans-serif;font-size:clamp(1.4rem,1.6vw,1.7rem);letter-spacing:-.04em;line-height:1.15}
+.section .event h3{font-size:1.45rem}
+#features h3{font-size:clamp(1.38rem,2.08vw,2.22rem);white-space:nowrap}
+#archive h3,#features h3{display:flex;align-items:center;gap:.42em}
+#contact h2{font-size:clamp(3.75rem,10vw,10.5rem)}
+.sceneText h2{font-size:clamp(2rem,4.1vw,4.3rem);line-height:1.08}
+#caseTitle{font-size:clamp(1.9rem,5vw,4.5rem)}
+#sim h3{font-size:clamp(1.7rem,2.65vw,2.65rem)}
+.sleeve>p{font:700 clamp(1.2rem,2vw,2rem)/1.2 DM,sans-serif;letter-spacing:-.035em}
+#studio h3,#collection h3{font-size:1.57rem}
+.projectMark{display:block;width:.93em;height:.93em;flex:none;color:var(--amber);shape-rendering:crispEdges;transform:translateY(-.015em);filter:drop-shadow(0 0 10px var(--glow))}
+.projectMark.folder{width:1.12em;height:.89em}
+.abstract .row,.workLinks,.filters,.filters button{font-family:Mono,monospace;letter-spacing:-.04em}
+.abstract .row{font-weight:400;gap:16px}.abstract .row>*{border-bottom-color:var(--trace)}
+#features .abstract p{line-height:1.62;max-width:38ch}
+#features .tech{min-height:auto;align-items:start;margin-top:0}
+#features .abstract .row{padding-top:22px}
+.tech span,.tag{background:color-mix(in srgb,var(--panel) 90%,var(--amber) 5%);color:#e3d7c8;border-color:var(--dustLight)}
+#archive .sectionTitle{margin-bottom:28px}
+#list summary{font-weight:700;letter-spacing:-.024em;font-size:1.24rem;line-height:1.32;gap:14px}
+#list summary small{font:400 .87rem Mono;letter-spacing:-.035em}
+#list summary .projectMark{width:19px;height:19px;color:var(--butter);opacity:.8}
+#list summary:hover .projectMark,#list details[open] .projectMark{color:var(--amber);opacity:1}
+#list summary:after{color:var(--amber)}
+#list .desc{padding-left:33px}
+#list details{border-color:var(--dustLight)}
+#list details:is(:hover,[open]){background:linear-gradient(90deg,transparent,var(--glow) 12%,transparent 92%)}
+.filters [aria-pressed=true]{border-radius:5px;background:var(--glow);border-color:var(--trace)}
+.filters button{border-radius:5px;font-size:.9rem}
+main{isolation:isolate;overflow:clip}
+.phosphor{position:fixed;inset:0;z-index:-4;pointer-events:none;background:
+ radial-gradient(ellipse 38% 62% at 98% 55%,var(--glow),transparent),
+ radial-gradient(ellipse 43% 75% at -6% 81%,var(--glow),transparent),var(--mesh)}
+.phosphor:after{content:'';position:absolute;inset:0;background:linear-gradient(to right,var(--dust) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(to bottom,var(--dust) 1px,transparent 1px) 0 0/120px 120px;opacity:.32;mask-image:linear-gradient(90deg,black,transparent 38%,transparent 65%,black)}
+#beam{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent 94%);opacity:0;transition:opacity .3s}
+#beam.on{opacity:1}
+#about{background:linear-gradient(115deg,var(--glow),transparent 54%,var(--glow)),color-mix(in srgb,var(--panel) 61%,transparent)}
+#archive,#features,#personal,#journey,.profile,#fixes,.stack{position:relative}
+#features{margin-top:clamp(32px,3.7vw,58px);gap:5%}
+#features .abstract{position:relative}
+#features .abstract+.abstract:before{
+ content:'';position:absolute;left:-8%;width:1px;top:0;bottom:0;
+ background:linear-gradient(var(--trace),var(--dust) 86%,transparent)
+}
+#features .abstract+.abstract:after{
+ content:'';position:absolute;top:0;left:calc(-8% - 2px);width:5px;height:5px;background:var(--trace)
+}
+#archive{margin-top:0}
+.wiring{position:relative;left:50%;transform:translateX(-50%);width:100vw;height:clamp(92px,8.9vw,142px);color:var(--trace);pointer-events:none}
+.wiring svg{display:block}
+.chipFace{color:var(--amber)}
+.packet{stroke:var(--amber);stroke-dasharray:2 98;stroke-linecap:round;stroke-width:2;animation:current 6s linear infinite;opacity:.8;filter:drop-shadow(0 0 4px var(--amber))}
+.wiring g:nth-child(2) .packet{animation-delay:-2.7s}
+@keyframes current{from{stroke-dashoffset:6}to{stroke-dashoffset:-98}}
+.intro{background:radial-gradient(ellipse at 80% 67%,var(--glow),transparent 56%)}
+.intro .sky{background:radial-gradient(ellipse 44% 65% at 77% 59%,var(--wash),transparent 87%)}
+.intro .sky:before{background-size:52px 52px;mask-image:linear-gradient(90deg,#0007,#0002 29%,black 75%);opacity:.68}
+#glass{inset:0 0 0 34%;mask-image:radial-gradient(ellipse 62% 65% at 66% 54%,#000 15%,transparent 94%);opacity:.55}
+#glass canvas{filter:blur(2px);opacity:.64}
+#glass:after{opacity:.64}
+.stardust{position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 30% 55% at 25% 52%,var(--bg) 3%,transparent 97%)}
+.skyline{width:100%;height:clamp(200px,37vh,430px);position:absolute;bottom:0;left:0;z-index:-1;image-rendering:pixelated;opacity:.86;mask-image:linear-gradient(180deg,transparent 0%,black 34%,black 68%,#000b 80%,#0005)}
+.footline{color:#e4dacc;text-shadow:0 1px 4px var(--bg),0 0 9px var(--bg)}
+.footline:before{position:absolute;content:'';inset:-39px -30vw 0;z-index:-1;background:linear-gradient(transparent,#0e0b0963)}
+#contact{background:linear-gradient(transparent,var(--glow))}
+#contact .bottom{border-color:var(--dustLight)}
+@media(min-width:801px) and (max-width:1040px){
+ #features{gap:4%}#features h3{font-size:2.18vw;gap:.31em}
+ #features .abstract+.abstract:before{left:-6.7%}#features .abstract+.abstract:after{left:calc(-6.7% - 2px)}
+ .abstract .row{font-size:.86rem;gap:10px}
+ .filters button{padding-inline:9px}
+}
+@media(max-width:800px){
+ .bar nav a{font-size:1.15rem}
+ h1{font-size:clamp(3.88rem,18.85vw,6.2rem);line-height:1.05;margin:.22em 0 .28em -.04em}
+ .intro .copy h2{font-size:clamp(1rem,5.55vw,1.7rem)}
+ .copy p{max-width:44ch}
+ .skyline{height:31%;opacity:.76}
+ #glass{inset:44% -10% 3% -5%}
+ .stardust{background:radial-gradient(ellipse 58% 25% at 36% 28%,var(--bg),transparent)}
+ #features{margin-top:10px}#features h3{font-size:clamp(1.5rem,5.8vw,2rem)}
+ #features .abstract{padding:27px 0;border-color:var(--dustLight)}
+ #features .abstract:last-child{border:none;padding-bottom:7px}
+ #features .abstract:before,#features .abstract:after{display:none}
+ #features .abstract p{max-width:52ch}
+ #features .abstract .row{padding-top:18px}
+ .section h2,.sectionTitle h2{font-size:clamp(2rem,7.7vw,3.35rem);line-height:1.11}
+ .bio h2{font-size:clamp(1.9rem,7.2vw,3rem)}
+ #archive h3,.section h3{font-size:clamp(1.55rem,6.3vw,2.3rem)}
+ #features h3{gap:.45em}
+ #archive .sectionTitle{margin-bottom:14px}
+ #contact h2{font-size:12vw}
+ .filters button{font-size:.84rem;padding:7px 10px}
+ #list summary{font-size:1.12rem;gap:11px}#list summary small{font-size:.78rem}
+ #list summary:after{margin-left:auto}#list .desc{padding-left:0}
+ .wiring{height:94px}
+}
+@media(min-width:550px) and (max-width:800px){h1{font-size:10.6vw;letter-spacing:-.041em}h1>span{display:inline}}
+@media(max-width:374px){
+ h1{font-size:18.7vw}
+ .sectionTitle h2{font-size:8.5vw}
+ .filters button{padding-inline:7px;font-size:.79rem}
+ .workLinks{font-size:.8rem}
+}
+@media(any-pointer:fine) and (forced-colors:none){
+ .pixelPointer,.pixelPointer body,.pixelPointer dialog,.pixelPointer dialog::backdrop{cursor:var(--rp-arrow),auto}
+ .pixelPointer :is(button,a,summary,label[for],select,input[type=range],.feature,.inlineLink),
+ .pixelPointer .setline label,.pixelPointer .setline select,.pixelPointer #sim input[type=range]{cursor:var(--rp-hand),pointer}
+ .pixelPointer :is(input:not([type=range]),textarea,[contenteditable=true]){cursor:var(--rp-beam),text}
+ .pixelPointer .disks button,.pixelPointer .handle{cursor:var(--rp-grab),grab}
+ .pixelPointer .disks button:active,.pixelPointer .handle:active{cursor:var(--rp-hold),grabbing}
+ .pixelPointer .enlarge,.pixelPointer #viewer img{cursor:var(--rp-plus),zoom-in}
+ .pixelPointer #viewer img.zoom{cursor:var(--rp-minus),zoom-out}
+ .pixelPointer button:disabled{cursor:var(--rp-arrow),default}
+}
+@media not all and (any-pointer:fine){.mousePref{display:none}}
+html:not(.pixelPointer) #beam,.quiet #beam{display:none}
+.pixClick{position:fixed;width:4px;height:4px;z-index:200;pointer-events:none;color:var(--amber);animation:tapSpark .36s ease-out forwards}
+@keyframes tapSpark{0%{opacity:1;box-shadow:-4px 0,0 4px,0 -4px,4px 0}100%{opacity:0;box-shadow:-21px 0,0 21px,0 -21px,21px 0}}

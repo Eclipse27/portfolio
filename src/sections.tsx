@@ -60,14 +60,14 @@ export function Hero() {
       <Hidden id="yeti" className="yeti" title="You found the Yeti! 🦶" text="He’s shy, but he likes you.">
         <svg viewBox="0 0 80 70" width="80" height="70">
           <g className="yeti-body">
-            <path d="M14 70 C12 40 22 18 40 18 C58 18 68 40 66 70 Z" fill="#eef4fa" />
-            <path d="M14 46 C6 42 4 34 8 30 C12 34 14 38 18 40 Z M66 46 C74 42 76 34 72 30 C68 34 66 38 62 40 Z" fill="#e2ecf5" />
-            <path d="M26 30 C28 22 52 22 54 30 C54 40 26 40 26 30 Z" fill="#8fb3d6" />
-            <circle cx="34" cy="30" r="2.6" fill="#0b1730" /><circle cx="46" cy="30" r="2.6" fill="#0b1730" />
-            <path d="M35 36 Q40 39 45 36" stroke="#0b1730" strokeWidth="1.6" fill="none" strokeLinecap="round" />
-            <path d="M24 20 l3 -6 l3 5 l3 -7 l3 6 l3 -6 l3 6 l3 -7 l3 6 l3 -5 l2 6" fill="#eef4fa" />
+            <path d="M14 70 C12 40 22 18 40 18 C58 18 68 40 66 70 Z" fill="#ffe6d3" />
+            <path d="M14 46 C6 42 4 34 8 30 C12 34 14 38 18 40 Z M66 46 C74 42 76 34 72 30 C68 34 66 38 62 40 Z" fill="#ffdfcc" />
+            <path d="M26 30 C28 22 52 22 54 30 C54 40 26 40 26 30 Z" fill="#c5a799" />
+            <circle cx="34" cy="30" r="2.6" fill="#171213" /><circle cx="46" cy="30" r="2.6" fill="#171213" />
+            <path d="M35 36 Q40 39 45 36" stroke="#171213" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+            <path d="M24 20 l3 -6 l3 5 l3 -7 l3 6 l3 -6 l3 6 l3 -7 l3 6 l3 -5 l2 6" fill="#ffe6d3" />
           </g>
-          <path d="M0 70 C10 54 26 52 40 56 C54 52 70 54 80 70 Z" fill="#f5faff" />
+          <path d="M0 70 C10 54 26 52 40 56 C54 52 70 54 80 70 Z" fill="#ffecd8" />
         </svg>
       </Hidden>
       <motion.a href="#about" className="scroll-cue" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2 }} data-cursor="go">
@@ -182,12 +182,12 @@ export function Skills() {
     <section id="skills" className="section container">
       <Hidden id="snowman" className="snowman" title="Snowman spotted ⛄" text="Rajat built him during a long compile.">
         <svg viewBox="0 0 40 56" width="40" height="56">
-          <circle cx="20" cy="42" r="13" fill="#f5faff" /><circle cx="20" cy="22" r="9" fill="#f5faff" />
-          <rect x="13" y="6" width="14" height="5" rx="1" fill="#1b2333" /><rect x="15" y="0" width="10" height="8" rx="1" fill="#1b2333" />
-          <circle cx="17" cy="20" r="1.2" fill="#1b2333" /><circle cx="23" cy="20" r="1.2" fill="#1b2333" />
+          <circle cx="20" cy="42" r="13" fill="#ffecd8" /><circle cx="20" cy="22" r="9" fill="#ffecd8" />
+          <rect x="13" y="6" width="14" height="5" rx="1" fill="#27211e" /><rect x="15" y="0" width="10" height="8" rx="1" fill="#27211e" />
+          <circle cx="17" cy="20" r="1.2" fill="#27211e" /><circle cx="23" cy="20" r="1.2" fill="#27211e" />
           <path d="M20 23 L27 24.5 L20 25.5 Z" fill="#f08a3c" />
           <path d="M12 30 C16 33 24 33 28 30 L28 33 C24 35 16 35 12 33 Z" fill="#e05d5d" />
-          <circle cx="20" cy="40" r="1.3" fill="#1b2333" /><circle cx="20" cy="46" r="1.3" fill="#1b2333" />
+          <circle cx="20" cy="40" r="1.3" fill="#27211e" /><circle cx="20" cy="46" r="1.3" fill="#27211e" />
           <path d="M8 36 L1 30 M32 36 L39 30" stroke="#6b4a33" strokeWidth="1.6" strokeLinecap="round" />
         </svg>
       </Hidden>
@@ -235,7 +235,7 @@ export function Projects() {
       <Hidden id="mitten" className="mitten" title="Lost mitten returned 🧤" text="Some climber’s fingers thank you.">
         <svg viewBox="0 0 30 36" width="26" height="31">
           <path d="M8 34 L8 14 C8 6 22 4 23 13 L24 22 C27 18 30 20 28 24 L23 31 L22 34 Z" fill="#e05d5d" />
-          <rect x="7" y="29" width="16" height="6" rx="1.5" fill="#f5faff" />
+          <rect x="7" y="29" width="16" height="6" rx="1.5" fill="#ffecd8" />
           <path d="M11 12 L20 12 M11 17 L21 17 M11 22 L21 22" stroke="#b84545" strokeWidth="1.2" />
         </svg>
       </Hidden>
@@ -274,7 +274,7 @@ function PeakCard({ p, i }: { p: Project; i: number }) {
       viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.6, delay: (i % 3) * 0.08, ease }}>
       <div className="peak-art">
         <svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden>
-          <defs><linearGradient id={`pk${i}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#E8F3FB" /><stop offset="1" stopColor="#6E8FB8" /></linearGradient></defs>
+          <defs><linearGradient id={`pk${i}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffe4d1" /><stop offset="1" stopColor="#9f867b" /></linearGradient></defs>
           <path d={d} fill={`url(#pk${i})`} />
         </svg>
         <span className="peak-no mono">#{String(i + 1).padStart(2, '0')}</span>
@@ -418,13 +418,13 @@ export function Contact() {
       </div>
       <div className="summit-peak" aria-hidden>
         <motion.svg className="summit-flag" viewBox="0 0 40 60" style={{ y: flagY }}>
-          <path d="M6 58V4" stroke="#F5FAFF" strokeWidth="2.5" strokeLinecap="round" />
-          <path className="flag-cloth" d="M7 5h24l-6 7 6 7H7z" fill="#F4A86E" />
+          <path d="M6 58V4" stroke="#ffecd8" strokeWidth="2.5" strokeLinecap="round" />
+          <path className="flag-cloth" d="M7 5h24l-6 7 6 7H7z" fill="#f4a86e" />
         </motion.svg>
         <Climbers />
         <svg viewBox="0 0 1600 300" preserveAspectRatio="none">
-          <path d="M0 300 L0 230 L300 170 L560 210 L800 40 L1040 200 L1300 160 L1600 230 L1600 300 Z" fill="#F2F7FC" />
-          <path d="M800 40 L1040 200 L1300 160 L1600 230 L1600 300 L820 300 Z" fill="#D5E3F1" />
+          <path d="M0 300 L0 230 L300 170 L560 210 L800 40 L1040 200 L1300 160 L1600 230 L1600 300 Z" fill="#ffe9d6" />
+          <path d="M800 40 L1040 200 L1300 160 L1600 230 L1600 300 L820 300 Z" fill="#fdd6c4" />
         </svg>
       </div>
       <footer className="footer container">

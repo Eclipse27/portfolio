@@ -1,10 +1,18 @@
 # Rajat Pandey · Portfolio
 
-My personal portfolio, built around one idea: **scrolling is a climb.** You start at base camp at night under the northern lights, and you reach the summit at sunrise.
+Two ways to explore my work. **Byte Machine** opens on the first visit. **Mountain Mode** starts at base camp and climbs to sunrise. Pick either in **Switch world**, press Shift + W, or type `mountain` in Byte Terminal and `byte` in the base camp terminal.
+
+## Routes and motion
+
+- `/` uses the last choice saved on this device, defaulting to Byte. Direct paths `/byte` and `/mountain` always show the requested world.
+- Ice spreads over Byte, cracks and breaks into falling shards. Snow changes into amber digits on the way back. Press Escape or Skip to bypass a transition. Reduced motion bypasses both.
+- `/projects/nourishnet` and `/projects/fraudlens` keep their original case studies and return to the Mountain project list.
+- Vite builds two independent HTML entries. Vercel rewrites and the local Vite middleware route clean URLs. Use `npm run preview` to check the production build.
+- The original Mountain snapshot is on `backup/mountain-original`. Production stays on `main`.
 
 **Live:** https://rajatpandey.is-a.dev
 
-## What's inside
+## Mountain features
 
 - **Night-to-sunrise sky:** the sky slowly changes from night to dawn as you scroll, with stars, northern lights and a rising sun.
 - **Interactive snow:** falling snow that swirls away from your cursor, plus a trail of ice crystals behind it.
@@ -19,7 +27,7 @@ My personal portfolio, built around one idea: **scrolling is a climb.** You star
 - **Terminal:** press `~` anywhere (or the footer button). Try `help`.
 - **Sound:** wind and snow-crunch ambience, made with the Web Audio API, off by default.
 - **Avalanche:** spin the scroll wheel really fast.
-- **9 hidden secrets:** see the "Secrets" button in the footer.
+- **10 hidden secrets:** see the "Secrets" button in the footer.
 
 ## Stack
 
@@ -36,4 +44,4 @@ Build with `npm run build`; the output in `dist/` is a static site.
 
 ## Editing content
 
-All text, projects, skills and the journey live in [`src/data.ts`](src/data.ts). The resume is `public/resume.pdf` and the avatar is `public/avatar.webp`.
+Shared profile, projects, skills and journey records live in [`src/data.ts`](src/data.ts). Both world entries read the same case records from `src/cases.ts`. Byte-specific content and demos live in `index.html` and `public/machine/`. The shared transition code is in `src/worlds/`. The resume is `public/resume.pdf` and the avatar is `public/avatar.webp`.

@@ -25,6 +25,19 @@ export default function App() {
     return () => { cancelAnimationFrame(raf); lenis.destroy(); };
   }, []);
 
+  // React mounts after the browser's first fragment lookup on a cold deep link.
+  useEffect(() => {
+    const id = location.hash.slice(1);
+    if (!CAMPS.some(c => c.id === id)) return;
+    let cancelled = false;
+    document.fonts.ready.then(() => {
+      if (!cancelled && location.hash === '#' + id) {
+        document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+    });
+    return () => { cancelled = true; };
+  }, []);
+
   useEffect(() => {
     const els = CAMPS.map((c) => document.getElementById(c.id)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(

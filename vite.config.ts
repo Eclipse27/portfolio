@@ -1,8 +1,17 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
-import { PROFILE, PROJECTS, SKILLS, ACHIEVEMENTS } from './src/data.ts'
+import { JOURNEY, PROFILE, PROJECTS, SKILLS, ACHIEVEMENTS } from './src/data.ts'
 
-const SITE = 'https://rajatpandey27.vercel.app'
+import { CASES } from './src/cases.ts'
+import type { Connect } from 'vite'
+
+const SITE = 'https://rajatpandey.is-a.dev'
+const routes: Connect.NextHandleFunction = (req, _res, next) => {
+  const path = req.url?.split('?')[0] || '/'
+  if (/^\/(mountain\/?|projects\/[\w-]+\/?)$/.test(path)) req.url = '/mountain.html'
+  if (/^\/byte\/?$/.test(path)) req.url = '/index.html'
+  next()
+}
 
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -41,8 +50,13 @@ function staticContent(): Plugin {
   }
   return {
     name: 'static-content',
+    configureServer(server) { server.middlewares.use(routes) },
+    configurePreviewServer(server) { server.middlewares.use(routes) },
     transformIndexHtml(html) {
+      // Feed the legacy Byte scripts from the same typed records as Mountain.
+      const data = JSON.stringify([PROFILE, PROJECTS, JOURNEY, SKILLS, ACHIEVEMENTS, CASES]).replaceAll('<', '\\u003c')
       return html
+        .replace('<!--portfolio-data-->', () => `<script>const [P,ps,js,ss,as,cases]=${data}</script>`)
         .replace('<div id="root"></div>', `<div id="root">${body}</div>`)
         .replace(
           '</head>',
@@ -54,5 +68,6 @@ function staticContent(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
+  build: { rolldownOptions: { input: ['index.html', 'mountain.html'] } },
   plugins: [react(), staticContent()],
 })

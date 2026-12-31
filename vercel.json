@@ -1,3 +1,7 @@
 {
-  "rewrites": [{ "source": "/projects/:slug", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/byte", "destination": "/index.html" },
+    { "source": "/mountain", "destination": "/mountain.html" },
+    { "source": "/projects/:slug", "destination": "/mountain.html" }
+  ]
 }

@@ -11,7 +11,7 @@ import { describe, getWeather, joke } from '../lib/weather';
 type Line = { kind: 'in' | 'out' | 'err'; body: ReactNode; cwd?: string };
 
 const SECTIONS: Record<string, string> = { home: 'home', about: 'about', journey: 'journey', skills: 'skills', projects: 'projects', resume: 'resume', summit: 'contact', contact: 'contact' };
-const COMMANDS = ['help', 'whoami', 'about', 'ls', 'open', 'resume', 'skills', 'contact', 'socials', 'cd', 'weather', 'date', 'snow', 'ski', 'avalanche', 'sound', 'secrets', 'echo', 'history', 'clear', 'exit'];
+const COMMANDS = ['byte', 'help', 'whoami', 'about', 'ls', 'open', 'resume', 'skills', 'contact', 'socials', 'cd', 'weather', 'date', 'snow', 'ski', 'avalanche', 'sound', 'secrets', 'echo', 'history', 'clear', 'exit'];
 
 const A = ({ href, children }: { href: string; children: ReactNode }) => <a href={href} target={href.startsWith('/') ? undefined : '_blank'} rel="noreferrer">{children}</a>;
 
@@ -80,6 +80,7 @@ export default function Terminal() {
               ['skills', 'what I work with'], ['contact', 'email (copied for you)'], ['socials', 'GitHub, LinkedIn'],
               ['cd <section>', 'climb to a section · cd summit'], ['weather', 'live at base camp'], ['date', 'time in Chennai'],
               ['snow · ski · avalanche', 'you know you want to'], ['sound on|off', 'mountain wind'], ['secrets', 'how many have you found?'],
+              ['byte', 'switch to Byte Machine'],
               ['clear · exit', 'tidy up · close (Esc works too)'],
             ].map(([c, d]) => <div key={c}><b>{c}</b><span>{d}</span></div>)}
           </div>,
@@ -149,6 +150,8 @@ export default function Terminal() {
         return print(out(arg));
       case 'history':
         return print(...[...hist.current].reverse().map((h, i) => out(<><span className="term-dim">{String(i + 1).padStart(3, ' ')}</span>  {h}</>)));
+      case 'byte':
+        setOpen(false); emit('world:switch'); return;
       case 'clear':
         return setLines([]);
       case 'exit': case 'quit':

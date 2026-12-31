@@ -1,14 +1,11 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=rp2" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=rp2" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rajat Pandey · Cloud & Full-Stack Developer</title>
-    <meta name="description" content="Rajat Pandey: cloud and full-stack developer building ML and AWS-deployed systems. Final-year CSE (Cloud Computing) at SRM." />
-    <meta property="og:title" content="Rajat Pandey · Cloud & Full-Stack Developer" />
-    <meta property="og:description" content="Full-stack, ML and AWS-deployed projects. Always climbing." />
+<html lang="en" data-world="byte"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e0c0b">
+<meta name="description" content="Rajat Pandey, software and cloud engineer in Chennai. Explore my cloud deployments, food rescue research and machine learning projects.">
+<meta property="og:title" content="Rajat Pandey · Software &amp; Cloud Engineer" />
+    <meta property="og:description" content="Explore Rajat’s software and cloud projects in Byte Machine and Mountain Mode." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://rajatpandey.is-a.dev/" />
     <meta property="og:image" content="https://rajatpandey.is-a.dev/og.jpg" />
@@ -16,14 +13,199 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Rajat Pandey, Cloud and Full-Stack Developer, with his avatar above snowy mountains" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Rajat Pandey · Cloud & Full-Stack Developer" />
-    <meta name="twitter:description" content="Full-stack, ML and AWS-deployed projects. Always climbing." />
+    <meta name="twitter:title" content="Rajat Pandey · Software &amp; Cloud Engineer" />
+    <meta name="twitter:description" content="Explore Rajat’s software and cloud projects in Byte Machine and Mountain Mode." />
     <meta name="twitter:image" content="https://rajatpandey.is-a.dev/og.jpg" />
-    <meta name="theme-color" content="#07101f" />
-    <style>body{margin:0;background:#07101f;color:#cfe8f5;font-family:system-ui,sans-serif}.seo-fallback{max-width:760px;margin:0 auto;padding:48px 24px;line-height:1.6}.seo-fallback a{color:#8fd3ff}.seo-fallback ul{padding-left:20px}</style>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<title>Rajat Pandey — Software & Cloud Engineer</title>
+<link rel="icon" href="/machine/icon.png"><link rel="preload" as="image" href="/machine/byte.webp">
+<link rel="preload" as="font" crossorigin href="/machine/fonts/RP27.woff">
+<link rel="preload" as="font" crossorigin href="/machine/fonts/SpaceGrotesk_400Regular.woff">
+<link rel="stylesheet" href="/machine/style.css">
+<!--portfolio-data-->
+<script src="/machine/app.js" defer></script><script src="/machine/arcade.js" defer></script><script src="/machine/terminal.js" defer></script><link rel="stylesheet" href="/machine/terminal.css"><link rel="stylesheet" href="/machine/studio.css"><link rel="stylesheet" href="/machine/experiences.css"><script src="/machine/studio.js" defer></script><script src="/machine/lab.js" defer></script><script src="/machine/os.js" defer></script><link rel="stylesheet" href="/machine/phosphor.css"><script src="/machine/phosphor.js" defer></script><script>
+    // Paint the matching transition cover before either document becomes visible.
+    try {
+      const path = location.pathname.replace(/\/$/, '') || '/'
+      const dest = path === '/mountain' ? 'mountain' : path === '/byte' ? 'byte' : ''
+      const ticket = JSON.parse(sessionStorage.getItem('rp-flight') || 'null')
+      if (dest && ticket?.to === dest && Date.now() - ticket.at < 15000) {
+        document.documentElement.dataset.arriving = dest
+        setTimeout(() => delete document.documentElement.dataset.arriving, 6500)
+      }
+      sessionStorage.removeItem('rp-flight')
+      if (path === '/' && !location.hash && localStorage.getItem('rp-world') === 'mountain')
+        location.replace('/mountain' + location.search)
+      if (path === '/' && /^#(home|projects|skills|resume|base|summit)$/.test(location.hash))
+        location.replace('/mountain' + location.search + location.hash)
+    } catch { /* Private browsing can block storage. */ }
+  </script>
+  <style>html[data-arriving]::after{content:'';position:fixed;inset:0;z-index:2147483646;background:#100c09}html[data-arriving="mountain"]::after{background:#e8e3dc}</style>
+  <script type="module" src="/src/worlds/index.ts"></script>
+</head>
+<body id="top">
+<a class="skip" href="#work">Skip to work</a>
+<header><div class="wrap bar">
+<a href="#top" class="brand" aria-label="Rajat Pandey, home"><canvas width="156" height="78" aria-hidden="true"></canvas></a>
+<nav aria-label="Sections" id="links"><a href="#work">Work</a><a href="#about">About</a><a href="#journey">Journey</a><a href="#contact">Contact</a></nav>
+<button class="world-toggle" data-switch aria-label="Switch world" title="Switch world (Shift + W)" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m2 19 8-14 5 9 3-5 5 10H2Zm5-9 3 2 3-2"/></svg><span>Switch world</span></button>
+<div class="row tools"><button id="sound" aria-pressed="false"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span>Sound off</span></button>
+<button class="hardware" data-settings title="Studio settings" aria-label="Studio settings"><i data-icon="settings"></i></button>
+<button id="cup" data-badges class="hardware" title="Achievements" aria-label="Achievements"><i data-icon="cup"></i></button>
+<button class="launch" id="terminalKey" aria-haspopup="dialog" aria-keyshortcuts="T"><span aria-hidden="true">&gt;_</span> Terminal</button>
+<button class="shortcut" id="quick" aria-label="Open command menu"><i data-icon="command"></i><span>K</span></button>
+<button aria-label="Menu" id="menu" aria-expanded="false" aria-controls="links"><i data-icon="menu"></i></button></div>
+</div></header>
+<main>
+<div class="phosphor" aria-hidden="true"><div id="beam"></div></div>
+<section class="intro" aria-label="Introduction">
+<div class="sky"></div><div class="stardust" aria-hidden="true"></div><div id="glass"><canvas width="600" height="340"></canvas></div><canvas id="specks" aria-hidden="true"></canvas>
+<div class="wrap home">
+<div class="copy">
+<div class="availability mono"><span></span>Available for work</div>
+<h1><span>Rajat</span> <span>Pandey<span class="period">.</span></span></h1>
+<h2>Software &amp; Cloud Engineer</h2>
+<p>I build cloud applications and machine learning tools for food rescue, fraud detection and energy forecasting.</p>
+<div class="row actions">
+<a class="btn primary" href="#work"><i data-icon="grid"></i>View projects</a>
+<a class="btn" href="/resume.pdf" target="_blank" rel="noopener"><i data-icon="file"></i>Résumé</a>
+</div>
+<button class="shortTour" data-tour><span class="playRing"></span>Got 30 seconds?<span> Watch the tour</span></button>
+</div>
+<div class="art">
+<div class="ground"></div>
+<button class="machine" aria-label="Play Packet Drop. Double-click for RajatOS" data-play>
+<div class="motion"><img src="/machine/byte.webp" alt="" fetchpriority="high" width="1500" height="1500" draggable="false">
+<canvas id="crt" width="600" height="450"></canvas></div></button>
+<div class="doodle" aria-hidden="true">Play me!<canvas width="206" height="138"></canvas></div>
+<button class="desktopLink mono" data-os><i data-icon="screen"></i> Open RajatOS</button>
+</div>
+</div>
+<div class="wrap footline row">
+<div class="row networks"><a href="https://github.com/Eclipse27" aria-label="GitHub"><i data-icon="github"></i>GitHub</a><a href="https://www.linkedin.com/in/rajat-pandey-343b9428b" aria-label="LinkedIn"><i data-icon="linkedin"></i>LinkedIn</a><a aria-label="Email Rajat" href="mailto:rajatpandey27119@gmail.com"><i data-icon="mail"></i>Email</a></div>
+<a href="#work" class="explore mono"><span class="mouse"></span>Scroll to explore</a>
+<div class="place mono"><i data-icon="globe"></i>Chennai, IN <time></time></div>
+</div>
+</section>
+<section id="work" class="wrap section">
+<div class="sectionTitle"><div><div class="eyebrow mono">Engineering portfolio</div><h2>Selected work<span>.</span></h2></div><div class="workLinks"><button id="byRole" class="roleLink"><span aria-hidden="true">&gt;_</span> Find projects by role</button><a class="under" href="#archive">All projects</a></div></div>
+<div id="rack"></div><div id="features"></div>
+<div class="wiring" aria-hidden="true"></div>
+<div id="archive"><div class="sectionTitle"><h3>Project archive</h3><div class="filters row" aria-label="Filter projects"></div></div><div id="list"></div></div>
+
+<div id="fixes" class="workStory">
+ <div class="eyebrow mono">Engineering notes</div>
+ <h2>Things I broke &amp; fixed<span>.</span></h2>
+ <div id="fixGrid"><div class="faults"></div><article id="repair" aria-live="polite"></article></div>
+</div>
+</section>
+<section id="about" class="section">
+<div class="wrap profile">
+<div class="portrait"><div class="picture"><img src="/avatar.webp" width="900" height="900" loading="lazy" alt="Illustrated portrait of Rajat Pandey"><span class="scan"></span></div>
+<div class="idrow row"><strong>Rajat Pandey</strong><span class="mono">Chennai, India</span></div></div>
+<div class="bio"><div class="eyebrow mono">About me</div><h2>Behind the screen<span>.</span></h2>
+<p>I’m a final-year computer science student at SRM Institute of Science and Technology, specialising in cloud computing. I graduate in 2027.</p>
+<p>I like building software that keeps working when conditions change. What happens when a farm loses internet access? Can a food bank still make a delivery before the food spoils? Those questions led me to SmartKhet and NourishNet.</p>
+<p>My first research paper grew out of comparing four forecasting models on energy data from 500 homes. My co-authors and I presented that work at IDCIoT 2026.</p>
+<a class="btn" href="/resume.pdf" download><i data-icon="download"></i>Download résumé</a>
+</div></div>
+
+<div class="wrap" id="personal">
+ <div><div class="eyebrow mono">Behind the code</div><h3>After hours<span>.</span></h3>
+ <p>I’m usually out for a long walk, lifting in the gym or working on my next run. I’ve run 5 km. Now I’m building up to 10.</p>
+ <p>I’m interested in how computers respond to people. That’s why I started RES, a personal voice assistant. Right now I’m getting better at Python and learning how to keep cloud services running when something fails.</p>
+ <p>I’d like to work on a team where I can own a service from the first API call to the first production incident.</p>
+ </div>
+ <div class="runScene"><canvas width="336" height="191" role="img" aria-label="A pixel runner on the Chennai waterfront at sunset"></canvas><div><span class="mono">Chennai, India</span><button data-runner class="mono">Start a run</button></div></div>
+</div>
+<div class="wrap stack"><h3>Technical skills</h3><div id="skills"></div></div>
+</section>
+<section id="journey" class="wrap section">
+<div class="eyebrow mono">Education &amp; milestones</div><h2>My journey<span>.</span></h2>
+<div class="history"><div id="timeline"></div><aside><h3>Recognition</h3><div id="awards"></div></aside></div>
+</section>
+<section id="contact"><div class="wrap section">
+<div class="availability mono"><span></span>Open to roles in India</div><h2>Let’s talk<span>.</span></h2>
+<p>Looking for a software or cloud engineer? I’d love to hear what you’re building.</p>
+<div class="row inbox"><a href="mailto:rajatpandey27119@gmail.com">rajatpandey27119@gmail.com</a><button id="copy" aria-label="Copy email address"><i data-icon="copy"></i></button></div>
+<div class="row bottom"><button id="companion" aria-label="Play Packet Drop"><canvas width="34" height="34"></canvas></button><a href="https://github.com/Eclipse27">GitHub</a><a href="https://www.linkedin.com/in/rajat-pandey-343b9428b">LinkedIn</a><a href="/resume.pdf" target="_blank" rel="noopener">Résumé</a><button id="makePass">Pixel pass</button><button id="reduce">Pause motion</button><a href="#top">Back to top</a></div>
+</div></section>
+</main>
+<dialog id="terminal" aria-labelledby="termTitle">
+  <div class="termTop">
+    <div class="termBrand"><span class="promptSign" aria-hidden="true">&gt;_</span><span id="termTitle">Byte Terminal</span></div>
+    <button id="wipe" aria-label="Clear terminal" title="Clear terminal"><i data-icon="trash"></i></button>
+    <button id="expand" aria-pressed="false" aria-label="Expand terminal" title="Expand or restore"><i data-icon="expand"></i></button>
+    <button data-close aria-label="Close terminal" title="Close (Esc)"><i data-icon="close"></i></button>
+  </div>
+  <div class="scrollback" tabindex="0" aria-label="Terminal output">
+    <div id="welcome">
+      <canvas id="miniByte" width="144" height="144" aria-hidden="true"></canvas>
+      <div><h2 id="greeting">Hi, I’m Byte.</h2><p>Explore Rajat’s work. Click a command or type your own.</p></div>
+    </div>
+    <div id="startHere">
+      <div class="termLabel">Browse by role</div>
+      <div class="paths">
+        <button data-run="role cloud"><i data-icon="cloud"></i>Cloud</button>
+        <button data-run="role backend"><i data-icon="database"></i>Backend</button>
+        <button data-run="role ml"><i data-icon="chip"></i>Machine learning</button>
+      </div>
+      <div class="visitor"><button data-run="pass" class="makePass"><i data-icon="ticket"></i>Make a pixel pass</button><span>Your name stays in this tab.</span></div>
+    </div>
+    <div id="output" role="log" aria-live="polite" aria-relevant="additions"></div>
+  </div>
+  <div class="termFooter">
+    <div id="suggestions" aria-label="Command shortcuts"><button data-run="help">help</button><button data-run="about">about</button><button data-run="projects">projects</button><button data-run="role">role</button><button data-run="skills">skills</button><button data-run="resume">resume</button><button data-run="contact">contact</button><button data-run="play">play</button></div>
+    <form id="shell" autocomplete="off">
+      <label for="line"><span id="alias">guest</span><span class="separator">@</span>rp<span class="tilde">:~</span>$</label>
+      <input id="line" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" maxlength="100" aria-label="Terminal command" placeholder="Type a command…" enterkeyhint="go">
+      <button aria-label="Run command" type="submit">Run</button>
+    </form>
+    <div class="hints"><span><kbd>Tab</kbd> complete</span><span><kbd>↑</kbd><kbd>↓</kbd> history</span><span><kbd>Esc</kbd> close</span></div>
+  </div>
+</dialog>
+<dialog id="viewer" aria-label="Project screenshot"><div class="dialogbar row"><span>Project screenshot</span><button data-close aria-label="Close screenshot"><i data-icon="close"></i></button></div><div class="zoomScroll"><img alt=""></div><p></p></dialog>
+<dialog id="detail" aria-labelledby="caseTitle"><div class="dialogbar row"><span class="mono">Project notes</span><button data-close aria-label="Close project"><i data-icon="close"></i></button></div><div id="content"></div></dialog>
+<dialog id="commands" aria-label="Quick navigation"><div class="dialogbar row"><i data-icon="search"></i><input id="query" aria-label="Search portfolio" placeholder="Find projects, pages or actions…" autocomplete="off"><button data-close aria-label="Close navigation"><i data-icon="close"></i></button></div><div id="results"></div></dialog>
+<dialog id="game" aria-labelledby="gameTitle"><div class="dialogbar row"><span id="gameTitle" class="mono">RP–27 / Packet Drop</span><button data-close aria-label="Close game"><i data-icon="close"></i></button></div>
+<div class="gamebody"><div class="scoreboard row mono"><span id="score">Score 0</span><span id="lives">Lives 3</span><span id="best">Best 0</span></div>
+<div class="console"><canvas id="playfield" width="640" height="420" aria-label="Packet Drop game field"></canvas>
+<div id="overlay"><h2>Packet Drop</h2><p>Catch 10 gold packets. Dodge red bugs.</p><button class="btn primary" id="start">Start game</button></div></div>
+<div class="row instructions"><span>Drag or use A / D or the arrow keys to move.</span><button id="pause" disabled>Pause</button></div></div></dialog>
+
+<dialog id="lab" aria-labelledby="labName" class="studioDialog">
+ <div class="dialogbar row"><span id="labName" class="mono">Project demo</span><button data-close aria-label="Eject disk" title="Eject disk"><i data-icon="close"></i></button></div>
+ <div id="demo"></div>
+</dialog>
+<dialog id="tour" aria-label="30-second tour">
+ <div class="tourBar"><span class="mono">RP–27 &nbsp; / &nbsp; 30-second tour</span><button data-close>Skip tour</button></div>
+ <div id="scenes" aria-live="polite"></div>
+ <div class="tourControls"><div id="chapters"></div><div class="row"><button id="prevShot">Previous</button><button id="stopShot">Pause</button><button id="nextShot">Next</button><span id="tourTime" class="mono"></span></div></div>
+</dialog>
+<dialog id="awardsPanel" class="studioDialog" aria-labelledby="trophyTitle">
+ <div class="dialogbar row"><span id="trophyTitle" class="mono">Achievements</span><button data-close aria-label="Close achievements"><i data-icon="close"></i></button></div>
+ <div id="collection"></div>
+</dialog>
+<dialog id="studio" class="studioDialog" aria-labelledby="studioLabel">
+ <div class="dialogbar row"><span id="studioLabel" class="mono">Studio settings</span><button data-close aria-label="Close settings"><i data-icon="close"></i></button></div>
+ <div class="settings">
+ <h3>Make yourself at home<span>.</span></h3>
+ <p class="settingLabel">Colour theme</p>
+ <div id="themes"><button data-tone="amber">Amber</button><button data-tone="crimson">Crimson</button><button data-tone="ivory">Ivory</button><button data-tone="charcoal">Charcoal</button></div>
+ <div class="setline"><label for="lightMode">Window light<small>Auto follows Chennai time</small></label><select id="lightMode"><option value="auto">Auto</option><option value="day">Day</option><option value="night">Night</option></select></div>
+ <div class="setline"><label for="rainMode">Rain on glass</label><button id="rainMode" class="switch" role="switch" aria-label="Rain on glass"></button></div>
+ <div class="setline mousePref"><label for="pixelCursor">Pixel cursor</label><button class="switch" id="pixelCursor" role="switch" aria-label="Pixel cursor"></button></div>
+ <div class="setline"><label for="motionMode">Animations</label><button class="switch" id="motionMode" role="switch" aria-label="Animations"></button></div>
+ <div class="setline"><label for="keyMode">Key clicks &amp; effects</label><button id="keyMode" class="switch" role="switch" aria-label="Key clicks and effects"></button></div>
+ <div class="setline"><label for="songMode">Marina after hours<small>Original instrumental loop</small></label><button id="songMode" class="switch" role="switch" aria-label="Play ambient soundtrack"></button></div>
+ <div class="setline"><label for="loud">Music volume</label><input type="range" min="0" max="100" value="40" id="loud"></div>
+ <div class="row shortcuts"><button data-os>Open RajatOS</button><button data-badges>Achievements</button><button id="goPalette">Command menu</button></div>
+ </div>
+</dialog>
+<dialog id="os" aria-label="RajatOS desktop">
+ <div id="wall"><canvas width="600" height="340" aria-hidden="true"></canvas><div id="deskIcons"></div><div id="windows"></div>
+ <div id="startMenu" hidden></div>
+ <div id="taskbar"><button id="osStart" aria-expanded="false" aria-controls="startMenu"><b>RP</b> Start</button><div id="tasks"></div><button data-settings aria-label="Studio settings"><i data-icon="settings"></i></button><span class="mono" id="osTime"></span><button id="power" aria-label="Shut down RajatOS" title="Shut down" data-close><i data-icon="power"></i></button></div>
+ <div id="bootScreen"><b>RP<span>_</span></b><span class="mono">Starting RajatOS</span></div></div>
+</dialog>
+<div id="toast" role="status"></div>
+</body></html>

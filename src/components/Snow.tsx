@@ -36,9 +36,9 @@ export default function Snow() {
       mouse.px = mouse.x; mouse.py = mouse.y;
       mouse.x = e.clientX; mouse.y = e.clientY;
       mouse.vx = mouse.x - mouse.px;
-      if (fine && !reduce && mouse.px > -900) {
+      if (fine && !reduce && sparks.length<180 && mouse.px > -900) {
         const dist = Math.hypot(mouse.x - mouse.px, mouse.y - mouse.py);
-        const n = Math.min(3, Math.floor(dist / 9));
+        const n = Math.min(3, Math.ceil(dist / 10));
         for (let i = 0; i < n; i++) {
           sparks.push({ x: mouse.x + (Math.random() - 0.5) * 6, y: mouse.y + (Math.random() - 0.5) * 6, vx: (Math.random() - 0.5) * 0.6, vy: Math.random() * 0.6 + 0.2, life: 0, max: 40 + Math.random() * 30, r: 2 + Math.random() * 2.5, rot: Math.random() * 3 });
         }
@@ -51,6 +51,7 @@ export default function Snow() {
     };
     const onBlizzard = () => { storm = 600; onBurst(); };
     const onPuff = () => {
+      if (reduce || sparks.length > 180) return;
       const px = mouse.x > -900 ? mouse.x : w / 2, py = mouse.y > -900 ? mouse.y : h / 2;
       for (let i = 0; i < 36; i++) {
         const a = Math.random() * Math.PI * 2, v = 1 + Math.random() * 3;
@@ -61,17 +62,24 @@ export default function Snow() {
     const drawCrystal = (s: Spark, a: number) => {
       ctx.save();
       ctx.translate(s.x, s.y); ctx.rotate(s.rot + s.life * 0.03);
-      ctx.strokeStyle = `rgba(200,236,255,${a})`; ctx.lineWidth = 1;
+      ctx.strokeStyle = `rgba(255,218,200,${a})`; ctx.lineWidth = 1;
       ctx.beginPath();
       for (let k = 0; k < 3; k++) {
         const ang = (k * Math.PI) / 3;
         ctx.moveTo(Math.cos(ang) * -s.r, Math.sin(ang) * -s.r);
         ctx.lineTo(Math.cos(ang) * s.r, Math.sin(ang) * s.r);
       }
+      if (s.r > 3.1) {
+        for(let j=0;j<6;j++){
+          ctx.rotate(Math.PI/3);
+          ctx.moveTo(-s.r*.28,-s.r*.8);ctx.lineTo(0,-s.r*.5);ctx.lineTo(s.r*.28,-s.r*.8);
+        }
+      }
       ctx.stroke(); ctx.restore();
     };
 
     const tick = () => {
+      if (reduce) return;
       t += 1;
       if (storm > 0) storm--;
       wind += ((Math.sin(t / 400) * 0.3 + mouse.vx * 0.002 + (storm > 0 ? 4.5 : 0)) - wind) * 0.02;
@@ -90,7 +98,7 @@ export default function Snow() {
         f.y += f.vy;
         if (f.y > h + 10) Object.assign(f, newFlake(false));
         if (f.x > w + 10) f.x = -10; else if (f.x < -10) f.x = w + 10;
-        ctx.beginPath(); ctx.fillStyle = `rgba(240,248,255,${f.o})`;
+        ctx.beginPath(); ctx.fillStyle = `rgba(255,234,214,${f.o})`;
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
       }
       for (let i = extra.length - 1; i >= 0; i--) {
@@ -98,7 +106,7 @@ export default function Snow() {
         f.x += wind * 1.4 + Math.sin(t / 40 + f.ph) * 0.4; f.y += f.vy;
         if (f.y > h + 10) { if (storm > 0) { f.y = -10; f.x = Math.random() * w; } else { extra.splice(i, 1); continue; } }
         if (f.x > w + 10) f.x = -10;
-        ctx.beginPath(); ctx.fillStyle = `rgba(240,248,255,${f.o})`; ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.fillStyle = `rgba(255,234,214,${f.o})`; ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
       }
       for (let i = sparks.length - 1; i >= 0; i--) {
         const s = sparks[i];

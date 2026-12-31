@@ -16,9 +16,9 @@ export default function EasterEggs() {
     setFound(foundSecrets());
     console.log(
       '%c\n        /\\\n       /  \\    /\\\n      /    \\  /  \\\n     /  /\\  \\/    \\\n    /__/  \\__\\_____\\\n',
-      'color:#8fd3ff;font-family:monospace;font-size:12px',
+      'color:#ffc285;font-family:monospace;font-size:12px',
     );
-    console.log('%cHey, fellow developer 👋  Psst: press ~ for a terminal, type "snow" or "ski" on the page, or try the Konami code.', 'color:#7cf5c8;font-size:13px');
+    console.log('%cHey, fellow developer 👋  Psst: press ~ for a terminal, type "snow" or "ski" on the page, or try the Konami code.', 'color:#ffba6c;font-size:13px');
 
     let seq: string[] = [], buf = '';
     const onKey = (e: KeyboardEvent) => {

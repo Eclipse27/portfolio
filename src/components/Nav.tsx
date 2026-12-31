@@ -35,6 +35,10 @@ export default function Nav({ active }: { active: string }) {
           </a>
         ))}
       </nav>
+      <button className="world-toggle" data-switch="" aria-label="Switch world" title="Switch world (Shift + W)" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden><rect x="2" y="4" width="20" height="14" rx="2" /><path d="M8 21h8M6 9l2 2-2 2m5 0h5" /></svg>
+        <span>Switch world</span>
+      </button>
       <SoundToggle />
       <a className="btn btn-ice nav-cta" href={`mailto:${PROFILE.email}`} data-cursor="say hi">Let’s talk</a>
       <button className={`nav-burger${open ? ' open' : ''}`} onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>

@@ -60,14 +60,14 @@ export default function CaseStudy({ c }: { c: Case }) {
       <Cursor />
       <Toasts />
       <header className="cs-nav container">
-        <a href="/" className="nav-logo" data-cursor="home">
+        <a href="/mountain" className="nav-logo" data-cursor="home">
           <svg viewBox="0 0 40 40" aria-hidden>
             <path d="M3 34 L16 12 L22 22 L27 15 L37 34 Z" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
             <path d="M16 12 L19.2 17.4 L16.6 16.6 L14 18.2 Z" fill="currentColor" />
           </svg>
           RP
         </a>
-        <a href="/#projects" className="cs-back">← All projects</a>
+        <a href="/mountain#projects" className="cs-back">← All projects</a>
       </header>
 
       <main className="cs">
@@ -88,7 +88,7 @@ export default function CaseStudy({ c }: { c: Case }) {
         </section>
 
         <div className="cs-ridge" aria-hidden>
-          <svg viewBox="0 0 1600 220" preserveAspectRatio="none"><path d={ridge} fill="url(#csr)" /><defs><linearGradient id="csr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#9DB8D6" /><stop offset="1" stopColor="#0B1730" /></linearGradient></defs></svg>
+          <svg viewBox="0 0 1600 220" preserveAspectRatio="none"><path d={ridge} fill="url(#csr)" /><defs><linearGradient id="csr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#b78a73" /><stop offset="1" stopColor="#171213" /></linearGradient></defs></svg>
         </div>
 
         <section className="cs-stats container">
@@ -185,8 +185,8 @@ export default function CaseStudy({ c }: { c: Case }) {
             </a>
           ))}
           <div className="cs-foot-row">
-            <a href="/#projects">← Back to all projects</a>
-            <a href="/#contact">Get in touch</a>
+            <a href="/mountain#projects">← Back to all projects</a>
+            <a href="/mountain#contact">Get in touch</a>
           </div>
         </footer>
       </main>
