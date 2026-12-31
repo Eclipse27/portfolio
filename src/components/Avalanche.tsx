@@ -62,7 +62,7 @@ export default function Avalanche() {
 
         ctx.globalAlpha = 0.94 * fade;
         const g = ctx.createLinearGradient(front - W, 0, front, 0);
-        g.addColorStop(0, '#ffddca'); g.addColorStop(1, '#ffedd9');
+        g.addColorStop(0, '#dfeaf6'); g.addColorStop(1, '#f7fbff');
         ctx.fillStyle = g;
         ctx.beginPath(); ctx.moveTo(-10, -10);
         for (let y = -10; y <= H + 10; y += 12) ctx.lineTo(edge(y), y);

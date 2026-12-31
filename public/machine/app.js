@@ -38,14 +38,12 @@ function logo(){
  const a=$('.doodle canvas').getContext('2d');a.strokeStyle='#ffab54';a.lineWidth=5;a.lineJoin=a.lineCap='round';a.stroke(new Path2D('M37 8C143 13 126 117 36 110 M62 83Q51 100 30 110Q41 122 66 128'));
 }
 logo();
-let sound=false,audio;
+let sound=read("rp-sound","1")!=="0" && read("rp27-effects","1")!=="0",audio;
+window.startEffects=()=>{audio??=new AudioContext();audio.resume()};
 function fx(freq=370,len=.045,vol=.037,end=160){
  if(!sound||!audio)return;
  try{let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.type='triangle';o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(end,t+len);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.00001,t+len);o.connect(g).connect(audio.destination);o.start();o.stop(t+len)}catch{}
 }
-$('#sound').onclick=async()=>{
- try{audio??=new AudioContext();await audio.resume();sound=!sound;$('#sound').lastElementChild.textContent=sound?'Sound on':'Sound off';$('#sound').setAttribute('aria-pressed',sound);fx(530,.16,.08,1250)}catch{toast('Sound unavailable in this browser')}
-};
 document.addEventListener('click',e=>{if(e.target.closest('button:not(#sound),a,summary'))fx()});
 const clock=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kolkata'});
 function tick(){$('time').textContent=clock.format(Date.now())+' IST'}tick();setInterval(tick,15000);
@@ -78,7 +76,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 $$('.feature,.sectionTitle,.event,.bio,.picture,.category,.award').forEach(e=>{e.classList.add('reveal');io.observe(e)});
 function toast(t){const o=$('#toast');o.textContent=t;o.classList.add('visible');clearTimeout(toast.timer);toast.timer=setTimeout(()=>o.classList.remove('visible'),2300)}
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(P.email);toast('Email address copied')}catch{let range=document.createRange();range.selectNodeContents($('.inbox a'));getSelection().removeAllRanges();getSelection().addRange(range);toast('Address selected. Use Copy.')}};
-$$('dialog:not(#worlds):not(#crossing)').forEach(d=>{d.querySelector('[data-close]').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d){let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})});
+$$('dialog:not(#crossing)').forEach(d=>{d.querySelector('[data-close]').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d){let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})});
 const paragraphs=xs=>xs.map(s=>'<p>'+safe(s)+'</p>').join('');
 const bullets=xs=>'<ul>'+xs.map(s=>'<li>'+safe(s)+'</li>').join('')+'</ul>';
 const blocks=xs=>xs.map(o=>'<h4>'+safe(o.title)+'</h4><p>'+safe(o.text)+'</p>').join('');

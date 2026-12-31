@@ -1,11 +1,13 @@
 # Rajat Pandey · Portfolio
 
-Two ways to explore my work. **Byte Machine** opens on the first visit. **Mountain Mode** starts at base camp and climbs to sunrise. Pick either in **Switch world**, press Shift + W, or type `mountain` in Byte Terminal and `byte` in the base camp terminal.
+Two ways to explore my work. **Byte Machine** opens on the first visit. **Mountain Mode** starts at base camp and climbs to sunrise. Click **Switch world** to go straight to the other side, press Shift + W, or type `mountain` in Byte Terminal and `byte` in the base camp terminal.
 
 ## Routes and motion
 
 - `/` uses the last choice saved on this device, defaulting to Byte. Direct paths `/byte` and `/mountain` always show the requested world.
 - Ice spreads over Byte, cracks and breaks into falling shards. Snow changes into amber digits on the way back. Press Escape or Skip to bypass a transition. Reduced motion bypasses both.
+- Sound starts on the first interaction. Both worlds share the mute preference.
+- Click the Byte computer to play Packet Drop. Four consecutive catches charge a shield. Pink magnets pull in gold for five seconds. Every ten packets advance the wave.
 - `/projects/nourishnet` and `/projects/fraudlens` keep their original case studies and return to the Mountain project list.
 - Vite builds two independent HTML entries. Vercel rewrites and the local Vite middleware route clean URLs. Use `npm run preview` to check the production build.
 - The original Mountain snapshot is on `backup/mountain-original`. Production stays on `main`.
@@ -21,11 +23,11 @@ Two ways to explore my work. **Byte Machine** opens on the first visit. **Mounta
 - **Avatar:** an illustrated avatar that tilts toward your cursor in 3D.
 - **Sections:** Journey (a trail that draws itself), Skills, Projects (with a filter), and Resume (typed reveal, then an in-page PDF viewer).
 - **Summit:** contact links, with little climbers walking up the peak and one waving by the flag.
-- **Ski Run:** a small ski game.
+- **Ski Run** — steer with arrows, mouse or drag. Tap or press Space to jump, double pickups in the air and clear obstacles. Three snowflakes earn a shield. P pauses.
 - **Crevasse rig:** hold the Field Notes card to lower a ladder for the stranded climbers. Let go too early and they fall.
 - **Case studies:** `/projects/nourishnet` and `/projects/fraudlens` (content in [`src/cases.ts`](src/cases.ts)).
 - **Terminal:** press `~` anywhere (or the footer button). Try `help`.
-- **Sound:** wind and snow-crunch ambience, made with the Web Audio API, off by default.
+- **Sound:** wind and snow-crunch ambience, made with the Web Audio API, on after the first interaction unless muted.
 - **Avalanche:** spin the scroll wheel really fast.
 - **10 hidden secrets:** see the "Secrets" button in the footer.
 

@@ -82,147 +82,63 @@
     gap: 7px;
   }
 }
+
 @media (max-width: 350px) {
-  .bar .tools #sound {
-    display: none;
+  .bar .tools .launch {
+    font-size: 0;
+    gap: 0;
+  }
+  .bar .tools .launch span {
+    font-size: 14px;
   }
 }
-body:has(#worlds[open], #crossing[open]) {
+.nav button.world-toggle:hover {
+  color: white;
+  background: #91dfff20;
+  border-color: #97daff;
+}
+body:has(#crossing[open], #other-world[open]),
+html:has(#other-world[open]) {
   overflow: hidden;
 }
-#worlds,
+#other-world,
 #crossing {
-  color: #fff2dd;
   margin: auto;
   position: fixed;
   inset: 0;
   overscroll-behavior: contain;
 }
-html.has-cursor #worlds,
+#other-world {
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: none;
+  border-radius: 0;
+  animation: none;
+  overflow: hidden;
+  background: #0b0b0b;
+}
+#other-world iframe {
+  display: block;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  cursor: auto !important;
+}
+#other-world::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
 html.has-cursor #crossing {
   cursor: auto !important;
 }
-html.has-cursor :is(#worlds, #crossing) button:enabled,
-html.has-cursor #worlds button:enabled * {
+html.has-cursor #crossing button {
   cursor: pointer !important;
 }
-#worlds {
-  border: 1px solid #ffe4c438;
-  border-radius: 20px;
-  background: #191411;
-  padding: clamp(17px, 3vw, 32px);
-  width: min(645px, 92vw);
-  max-height: 92dvh;
-  box-shadow: 0 22px 100px #0009;
-}
-#worlds::backdrop {
-  background: #090603c9;
-  backdrop-filter: blur(12px);
-}
-#worlds .pick-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 0 0 22px;
-}
-#worlds h2 {
-  font:
-    700 clamp(24px, 4vw, 30px) DM,
-    var(--f-display, system-ui);
-  letter-spacing: -0.04em;
-  margin: 0;
-}
-#worlds .pick-head button {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  font: 23px system-ui;
-  background: #ffffff0c;
-  display: grid;
-  place-content: center;
-}
-#worlds .choices {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-#worlds .choices button {
-  display: flex;
-  align-items: start;
-  flex-direction: column;
-  border: 1px solid #ffdfb72a;
-  border-radius: 12px;
-  background: #100d0c;
-  overflow: hidden;
-  padding: 0;
-  text-align: left;
-  min-width: 0;
-  gap: 0;
-}
-#worlds .choices button:enabled:is(:hover, :focus-visible) {
-  border-color: #ffbb77;
-  outline-offset: 4px;
-}
-#worlds button:disabled {
-  opacity: 0.66;
-}
-#worlds .mini {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  aspect-ratio: 5/3;
-  overflow: hidden;
-  background: radial-gradient(ellipse at 60% 85%, #9d5329, #301d12 55%, #170f0b);
-}
-.mini img {
-  height: 100%;
-  width: 100%;
-  object-fit: contain;
-}
-#worlds .peak {
-  background: linear-gradient(#2a191b, #ed9757 62%, #ffdd99);
-}
-.mini svg {
-  width: 100%;
-  height: 100%;
-}
-#worlds strong {
-  font:
-    700 clamp(16px, 3.6vw, 22px) DM,
-    var(--f-display, system-ui);
-  letter-spacing: -0.04em;
-  padding: 14px 14px 4px;
-}
-#worlds small,
-.world-tip {
-  font:
-    12px/1.5 Mono,
-    monospace;
-  color: #ffc88c;
-  padding: 0 14px 14px;
-}
-.world-tip {
-  text-align: center;
-  color: #bfb2a6;
-  margin-top: 20px;
-  padding: 0;
-}
-@media (max-width: 520px) {
-  #worlds .choices {
-    grid-template-columns: 1fr;
-  }
-  #worlds .mini {
-    aspect-ratio: 2.6;
-  }
-  #worlds .mini img,
-  #worlds .mini svg {
-    min-height: 0;
-    height: 100%;
-    max-height: 30vw;
-  }
-  #worlds .world-tip {
-    display: none;
-  }
+html:has(#other-world[open]) :is(.cursor-ring, .cursor-dot) {
+  display: none;
 }
 #crossing[open] {
   width: 100vw;
@@ -264,12 +180,6 @@ html.has-cursor #worlds button:enabled * {
   opacity: 0.73;
 }
 @media (prefers-reduced-motion: no-preference) {
-  #worlds .mini > * {
-    transition: transform 0.45s;
-  }
-  #worlds button:enabled:hover .mini > * {
-    transform: scale(1.06);
-  }
   html[data-departing='mountain'] body > main {
     animation: power-down 1.5s both;
   }
@@ -307,34 +217,6 @@ html.has-cursor #worlds button:enabled * {
   70%,
   100% {
     filter: contrast(1.6) brightness(0.4);
-  }
-}
-#worlds .mini {
-  grid-template-rows: minmax(0, 1fr);
-  grid-template-columns: minmax(0, 1fr);
-}
-#worlds .mini img {
-  min-height: 0;
-}
-#worlds .mini.byte {
-  background: radial-gradient(ellipse at 57% 85%, #c8743c, #4f2815 55%, #170f0b);
-}
-#worlds .choices button:disabled {
-  opacity: 0.82;
-}
-#worlds button {
-  cursor: pointer;
-}
-#worlds button:disabled {
-  cursor: default;
-}
-#worlds .choices button:enabled small {
-  color: #ffbb76;
-}
-@media (max-width: 520px) {
-  #worlds .mini svg {
-    height: 100%;
-    max-height: none;
   }
 }
 html[data-world='byte'] img[src='/avatar.webp'] {

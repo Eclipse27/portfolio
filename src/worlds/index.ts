@@ -1,80 +1,42 @@
 import './worlds.css';
 import { inject } from '@vercel/analytics';
 import { binary, frost } from './film';
+import { crossingSound } from './soundtrack';
 import { unlock } from '../lib/eggs';
 
-if (import.meta.env.PROD && !['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) inject();
 const root = document.documentElement;
-const mountain = root.dataset.world === 'mountain';
-const dest = mountain ? 'byte' : 'mountain';
+const home = root.dataset.world === 'mountain' ? 'mountain' : 'byte';
+const other = home === 'mountain' ? 'byte' : 'mountain';
+const embedded = window.frameElement?.id === 'world-frame';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const dialog = document.createElement('dialog');
-dialog.id = 'worlds';
-dialog.setAttribute('aria-labelledby', 'world-title');
-dialog.setAttribute('data-lenis-prevent', '');
-dialog.innerHTML = `
-<div class="pick-head"><h2 id="world-title">Switch world</h2><button aria-label="Close world selector">×</button></div>
-<div class="choices">
-  <button data-place="byte">
-    <span class="mini byte"><img alt="" src="/machine/byte.webp"></span>
-    <strong>Byte Machine</strong><small></small>
-  </button>
-  <button data-place="mountain">
-    <span class="mini peak">
-      <svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <circle cx="203" cy="81" r="38" fill="#ffdfab"/>
-        <path fill="#a07665" d="M0 97 60 53 76 70 98 60 166 104 211 86 241 99 300 57V180H0Z"/>
-        <path fill="#49332e" d="M0 154 49 116 64 120 126 33 144 58 151 57 208 127 227 111 300 142V180H0Z"/>
-        <path fill="#bc9076" d="m126 33-9 47 5 12-27 49 62-21-16-41 53 38-43-60-7 1Z"/>
-        <path fill="#fff1d6" d="M90 84 126 33 144 58 151 57 175 87 142 67 151 86 127 60 111 93 113 70Z"/>
-        <path fill="#211918" d="M0 110 71 149 99 143 124 156 204 125 225 130 300 85V180H0Z"/>
-        <path fill="#130f0d" d="M0 170 45 151 146 175 248 152 300 137V180H0Z"/>
-      </svg>
-    </span>
-    <strong>Mountain Mode</strong><small></small>
-  </button>
-</div><div class="world-tip">Shift + W to switch directly</div>`;
-const closeButton = dialog.querySelector('button')!;
-closeButton.onclick = () => dialog.close();
-dialog.onclick = (e) => {
-  if (e.target === dialog) dialog.close();
-};
-function openPicker() {
-  if (busy || document.querySelector('dialog[open]')) return;
-  if (!dialog.isConnected) {
-    document.body.append(dialog);
-    const link = document.createElement('link');
-    link.rel = 'prefetch';
-    link.href = '/' + dest;
-    link.as = 'document';
-    document.head.append(link);
-  }
-  dialog.showModal();
-  dialog.querySelector<HTMLButtonElement>('[data-place]:enabled')?.focus();
-}
-for (const button of Array.from(dialog.querySelectorAll<HTMLButtonElement>('[data-place]'))) {
-  button.disabled = button.dataset.place !== dest;
-  button.querySelector('small')!.textContent = button.disabled ? 'Current world' : 'Enter  →';
-  button.onclick = switchWorld;
-}
-document.addEventListener('click', (e) => {
-  if ((e.target as Element).closest('[data-switch]')) openPicker();
-});
-addEventListener('world:switch', switchWorld);
+const title = document.title;
+const icon = document.querySelector<HTMLLinkElement>('link[rel=icon]');
+const originalIcon = icon?.href;
+const theme = document.querySelector('meta[name=theme-color]');
+const color = theme?.getAttribute('content') ?? '';
 let busy = false;
 let skip: (() => void) | undefined;
+let viewer: HTMLDialogElement | null = null;
+let frame: HTMLIFrameElement | null = null;
+
+if (import.meta.env.PROD && !['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) inject();
+document.addEventListener('click', (e) => {
+  if ((e.target as Element).closest('[data-switch]')) switchWorld();
+});
+addEventListener('world:switch', switchWorld);
 addEventListener(
   'keydown',
   (e) => {
     if (e.key === 'Escape' && skip) {
       e.preventDefault();
+      e.stopImmediatePropagation();
       skip();
       return;
     }
-    if (busy || e.repeat || e.altKey || e.ctrlKey || e.metaKey || !e.shiftKey || e.code !== 'KeyW') return;
+    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || !e.shiftKey || e.code !== 'KeyW') return;
     if (
       (e.target as Element)?.closest?.('input,textarea,[contenteditable]') ||
-      document.querySelector('dialog[open]:not(#worlds),[aria-modal="true"]')
+      document.querySelector('dialog[open]:not(#other-world),[aria-modal="true"],.modal,.term')
     )
       return;
     e.preventDefault();
@@ -83,133 +45,195 @@ addEventListener(
   true,
 );
 
-function remember() {
+function switchWorld() {
+  if (embedded) {
+    window.parent.dispatchEvent(new Event('world:switch'));
+    return;
+  }
+  if (busy || location.pathname.startsWith('/projects/')) return;
+  const returning = !!viewer;
+  const dest = returning ? home : other;
+  const source = frame?.contentWindow ?? window;
+  const doc = source.document;
+  const ice = dest === 'mountain';
+  const enabled = doc.querySelector('#sound,.sound-btn')?.getAttribute('aria-pressed') === 'true';
+  const quiet = reduced.matches || doc.documentElement.classList.contains('quiet');
+  busy = true;
   try {
     localStorage.setItem('rp-world', dest);
   } catch {
-    /* Explicit links still work. */
+    /* Direct URLs still work. */
   }
-}
-function switchWorld() {
-  if (busy) return;
-  if (dialog.open) dialog.close();
-  remember();
-  if (reduced.matches || root.classList.contains('quiet')) {
+  if (quiet) {
     location.assign('/' + dest);
     return;
   }
-  play(false);
-}
-
-// Use short filtered bursts only if sound was already enabled on the source page.
-function cue(ice: boolean) {
-  if (!document.querySelector('#sound[aria-pressed="true"],.sound-btn.on')) return;
-  try {
-    const audio = new AudioContext();
-    const buffer = audio.createBuffer(1, audio.sampleRate, audio.sampleRate);
-    const samples = buffer.getChannelData(0);
-    for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
-    for (let i = 0; i < 16; i++) {
-      const source = audio.createBufferSource(),
-        filter = audio.createBiquadFilter(),
-        gain = audio.createGain();
-      source.buffer = buffer;
-      filter.type = 'bandpass';
-      filter.frequency.value = ice ? 1300 + Math.random() * 4800 : 290 + i * 144;
-      const start = audio.currentTime + i * 0.092,
-        end = start + (ice ? 0.27 : 0.08);
-      gain.gain.setValueAtTime(0.08 + i * 0.007, start);
-      gain.gain.exponentialRampToValueAtTime(0.0001, end);
-      source.connect(filter).connect(gain).connect(audio.destination);
-      source.start(start);
-      source.stop(end);
-    }
-    setTimeout(() => void audio.close(), 1900);
-  } catch {
-    /* Visual transitions are independent of browser audio. */
-  }
-}
-function play(arriving: boolean) {
-  const ice = arriving ? mountain : !mountain;
-  const overlay = document.createElement('dialog');
-  overlay.id = 'crossing';
-  overlay.setAttribute('aria-label', ice ? 'Entering Mountain Mode' : 'Entering Byte Machine');
-  overlay.innerHTML = '<canvas aria-hidden="true"></canvas><button>Skip <kbd>Esc</kbd></button>';
-  document.body.append(overlay);
-  let raf = 0,
-    stopped = false;
+  // The original document owns a single audio clock and canvas. Only the
+  // alternate world needs an isolated viewport. A reverse trip reuses home.
+  let loaded = returning,
+    swapped = false,
+    done = false,
+    raf = 0;
+  let sound: ReturnType<typeof crossingSound> | undefined;
+  const cover = document.createElement('dialog');
+  cover.id = 'crossing';
+  cover.setAttribute('aria-label', ice ? 'Entering Mountain Mode' : 'Entering Byte Machine');
+  cover.innerHTML = '<canvas aria-hidden="true"></canvas><button>Skip <kbd>Esc</kbd></button>';
   function clean() {
     cancelAnimationFrame(raf);
+    sound?.end();
+    cover.remove();
     busy = false;
     skip = undefined;
-    overlay.remove();
-    delete root.dataset.arriving;
-    delete root.dataset.departing;
+    delete doc.documentElement.dataset.departing;
     removeEventListener('pagehide', clean);
   }
-  function finish(quick = false) {
-    if (stopped) return;
-    stopped = true;
-    if (!arriving) {
-      if (!quick)
-        try {
-          sessionStorage.setItem('rp-flight', JSON.stringify({ to: dest, at: Date.now() }));
-        } catch {
-          /* storage disabled */
-        }
-      location.assign('/' + dest);
-      // Keep the last frame until the navigation commits. Recover from a cancelled load.
-      setTimeout(clean, 5000);
-    } else clean();
-  }
-  skip = () => finish(true);
-  busy = true;
-  addEventListener('pagehide', clean);
-  overlay.oncancel = (e) => {
-    e.preventDefault();
-    finish(true);
-  };
-  overlay.querySelector('button')!.onclick = () => finish(true);
-  try {
-    overlay.showModal();
-    if (!arriving) {
-      root.dataset.departing = dest;
-      cue(ice);
+  function swap() {
+    if (swapped) return;
+    swapped = true;
+    history.pushState({ world: dest }, '', '/' + dest);
+    if (icon && originalIcon) {
+      icon.href = returning ? originalIcon : ice ? '/favicon.svg?v=rp4' : '/machine/icon.png';
+      icon.type = ice ? 'image/svg+xml' : 'image/png';
     }
-    const canvas = overlay.querySelector('canvas')!;
-    const scale = Math.min(1, Math.sqrt(820000 / (innerWidth * innerHeight)));
+    if (returning) {
+      viewer?.close();
+      viewer?.remove();
+      viewer = null;
+      frame = null;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      document.title = title;
+      theme?.setAttribute('content', color);
+    } else {
+      viewer!.style.visibility = 'visible';
+      document.title = frame!.contentDocument!.title;
+      theme?.setAttribute('content', ice ? '#07101f' : '#0e0c0b');
+    }
+  }
+  function finish() {
+    if (done) return;
+    done = true;
+    if (!loaded) {
+      clean();
+      location.assign('/' + dest);
+      return;
+    }
+    swap();
+    clean();
+    const active = frame?.contentWindow ?? window;
+    active.document.querySelector<HTMLElement>('[data-switch]')?.focus({ preventScroll: true });
+    active.focus();
+    active.dispatchEvent(new Event('world:enter'));
+    if (ice && !frame) passage();
+  }
+  skip = finish;
+  addEventListener('pagehide', clean);
+  try {
+    if (enabled)
+      try {
+        sound = crossingSound(ice);
+      } catch {
+        /* visuals can play silently */
+      }
+    source.dispatchEvent(new Event('world:leave'));
+    if (!returning) {
+      viewer = document.createElement('dialog');
+      viewer.id = 'other-world';
+      viewer.style.visibility = 'hidden';
+      viewer.setAttribute('aria-label', ice ? 'Mountain Mode' : 'Byte Machine');
+      viewer.oncancel = (e) => e.preventDefault();
+      frame = document.createElement('iframe');
+      frame.id = 'world-frame';
+      frame.title = ice ? 'Mountain Mode' : 'Byte Machine';
+      frame.allow = 'autoplay; clipboard-write';
+      frame.src = '/' + dest;
+      frame.onload = () => {
+        loaded = !!frame?.contentDocument?.querySelector('[data-switch]');
+      };
+      viewer.append(frame);
+      document.body.append(viewer);
+      viewer.showModal();
+    }
+    document.body.append(cover);
+    cover.showModal();
+    cover.oncancel = (e) => {
+      e.preventDefault();
+      finish();
+    };
+    cover.querySelector('button')!.onclick = finish;
+    doc.documentElement.dataset.departing = dest;
+    const canvas = cover.querySelector('canvas')!;
+    const scale = Math.min(1, Math.sqrt(940000 / (innerWidth * innerHeight)));
     const w = (canvas.width = Math.round(innerWidth * scale)),
       h = (canvas.height = Math.round(innerHeight * scale));
     const ctx = canvas.getContext('2d')!;
     const render = (ice ? frost : binary)(ctx, w, h);
-    const duration = arriving ? 2260 : 1740;
     const start = performance.now();
-    function loop(time: number) {
-      if (stopped) return;
-      const t = Math.min(1, (time - start) / duration);
+    let reveal = 0;
+    function loop(now: number) {
+      if (done) return;
+      const elapsed = now - start;
+      // Lazy assets and analytics must not hold the reveal on a slow network.
+      if (
+        !loaded &&
+        elapsed >= 1740 &&
+        frame?.contentDocument?.querySelector('[data-switch]') &&
+        frame.contentDocument.readyState !== 'loading'
+      )
+        loaded = true;
+      if (elapsed >= 1740 && loaded && !swapped) {
+        swap();
+        reveal = now;
+      }
+      if (elapsed > 7500 && !loaded) {
+        finish();
+        return;
+      }
+      const t = swapped ? 1 + Math.min(1, (now - reveal) / 2260) : Math.min(1, elapsed / 1740);
       ctx.clearRect(0, 0, w, h);
-      render((arriving ? 1 : 0) + t);
-      if (t >= 1 || reduced.matches) finish(reduced.matches);
+      render(t);
+      sound?.frame(t);
+      if (t >= 2 || reduced.matches) finish();
       else raf = requestAnimationFrame(loop);
     }
     loop(start);
-    delete root.dataset.arriving;
   } catch {
-    finish(true);
+    clean();
+    location.assign('/' + dest);
   }
 }
 
-if (root.dataset.arriving && !reduced.matches && !root.classList.contains('quiet')) play(true);
-else delete root.dataset.arriving;
-
-if (mountain && !location.pathname.startsWith('/projects/')) {
+function passage() {
   try {
-    if (
-      localStorage.getItem('rp-world') === 'mountain' &&
-      !JSON.parse(localStorage.getItem('rp-secrets') || '[]').includes('passage')
-    )
-      setTimeout(() => unlock('passage', 'Secret pass', 'You found the trail from Byte Machine.'), 2900);
+    if (!JSON.parse(localStorage.getItem('rp-secrets') || '[]').includes('passage'))
+      unlock('passage', 'Secret pass', 'You found the trail from Byte Machine.');
   } catch {
     /* Optional badge. */
   }
+}
+if (embedded) {
+  if (home === 'mountain') addEventListener('world:enter', passage, { once: true });
+  addEventListener('hashchange', () =>
+    parent.history.replaceState({ world: home }, '', location.pathname + location.hash),
+  );
+} else {
+  addEventListener('pageshow', (event) => {
+    // A restored back-forward cache entry can contain an interrupted transition.
+    if (
+      event.persisted &&
+      (viewer?.style.visibility === 'hidden' || (viewer && location.pathname !== '/' + other))
+    )
+      location.reload();
+  });
+  addEventListener('popstate', () => {
+    const route = location.pathname.split('/')[1] || 'byte';
+    if (route !== (viewer ? other : home) && !location.pathname.startsWith('/projects/')) {
+      try {
+        localStorage.setItem('rp-world', route);
+      } catch {
+        /* no storage */
+      }
+      location.reload();
+    }
+  });
 }

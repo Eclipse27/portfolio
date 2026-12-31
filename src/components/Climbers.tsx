@@ -14,12 +14,12 @@ const make = (f: typeof L, delay: number, dur: number, helmet: string, jacket: s
 };
 
 const CLIMBERS: C[] = [
-  make(L, 0, 22, '#f4a86e', '#544741'),
+  make(L, 0, 22, '#f4a86e', '#2b4c78'),
   make(L, -2.2, 22, '#ffd166', '#a23e48'),
-  make(L, -4.4, 22, '#ffba6c', '#64544d'),
-  make(L, -13, 22, '#ff8fab', '#8c766c'),
-  make(R, -6, 26, '#ffd166', '#483c37', true),
-  make(R, -19, 26, '#f4a86e', '#6f5e56', true),
+  make(L, -4.4, 22, '#7cf5c8', '#3d5a80'),
+  make(L, -13, 22, '#ff8fab', '#2a9d8f'),
+  make(R, -6, 26, '#ffd166', '#264653', true),
+  make(R, -19, 26, '#f4a86e', '#6d597a', true),
 ];
 
 const pct = (x: number) => `${(x / 1600) * 100}%`;
@@ -28,16 +28,16 @@ function Figure({ helmet, jacket, wave }: { helmet: string; jacket: string; wave
   return (
     <svg viewBox="0 0 20 30" width="20" height="30" aria-hidden>
       <g className="legs">
-        <path className="leg l1" d="M9 19 L7 28" stroke="#27211e" strokeWidth="2.4" strokeLinecap="round" />
-        <path className="leg l2" d="M11 19 L13 28" stroke="#27211e" strokeWidth="2.4" strokeLinecap="round" />
+        <path className="leg l1" d="M9 19 L7 28" stroke="#1b2333" strokeWidth="2.4" strokeLinecap="round" />
+        <path className="leg l2" d="M11 19 L13 28" stroke="#1b2333" strokeWidth="2.4" strokeLinecap="round" />
       </g>
-      <rect x="4" y="10" width="5" height="8" rx="1.5" fill="#6a5a52" />
+      <rect x="4" y="10" width="5" height="8" rx="1.5" fill="#55606e" />
       <rect x="7" y="10" width="7" height="10" rx="2" fill={jacket} />
       <circle cx="11" cy="7" r="3.2" fill="#d8a07a" />
       <path d="M7.6 6.6 a3.4 3.4 0 0 1 6.8 0 z" fill={helmet} />
       {wave
         ? <path className="arm-wave" d="M13 12 L17 5" stroke={jacket} strokeWidth="2.2" strokeLinecap="round" />
-        : <><path d="M13 12 L17 15" stroke={jacket} strokeWidth="2.2" strokeLinecap="round" /><path d="M17 15 L18 8 L20 9" stroke="#ecc8b7" strokeWidth="1.2" fill="none" /></>}
+        : <><path d="M13 12 L17 15" stroke={jacket} strokeWidth="2.2" strokeLinecap="round" /><path d="M17 15 L18 8 L20 9" stroke="#c9d4e2" strokeWidth="1.2" fill="none" /></>}
     </svg>
   );
 }
@@ -56,7 +56,7 @@ export default function Climbers() {
       <div className="climber summit-waver" style={{ left: pct(818), top: '42px' }}
         onClick={() => toast('“You made it! 👋”', 'Thanks for climbing all the way up.')}>
         <div className="climber-body" style={{ transform: 'translate(-50%, -100%)' }}>
-          <Figure helmet="#f4a86e" jacket="#403631" wave />
+          <Figure helmet="#f4a86e" jacket="#1f3a5f" wave />
         </div>
       </div>
     </div>

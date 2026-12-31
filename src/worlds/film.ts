@@ -4,10 +4,9 @@ type Pen = CanvasRenderingContext2D;
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 type Point = [number, number];
 
-// Both documents use identical seeds and canvas dimensions so that the last
-// frozen frame on the way out is the first intact sheet on the way in.
+// A single seeded sheet grows, fractures and falls without regenerating between worlds.
 export function frost(ctx: Pen, w: number, h: number) {
-  const rand = seeded(8439);
+  const rand = seeded(Math.floor(Math.random() * 2147483646) + 1);
   const glass = document.createElement('canvas');
   glass.width = w;
   glass.height = h;
@@ -15,9 +14,9 @@ export function frost(ctx: Pen, w: number, h: number) {
   const cx = w / 2,
     cy = h / 2;
   const ice = g.createRadialGradient(cx, cy, 0, cx, cy, Math.hypot(cx, cy));
-  ice.addColorStop(0, '#b9b3af');
-  ice.addColorStop(0.6, '#e3dfda');
-  ice.addColorStop(1, '#fffcf2');
+  ice.addColorStop(0, '#426b91');
+  ice.addColorStop(0.6, '#9cd5f5');
+  ice.addColorStop(1, '#f2fcff');
   g.fillStyle = ice;
   g.fillRect(0, 0, w, h);
   const noise = new Float32Array(65536).map(() => rand() - 0.5);
@@ -43,7 +42,10 @@ export function frost(ctx: Pen, w: number, h: number) {
         0.1 * grain(x / 4, y / 4);
       const d = Math.max(Math.abs(x / cx - 1), Math.abs(y / cy - 1));
       arrival[i] = clamp(0.11 + (1 - d) * 0.78 + v * 0.21 + noise[i & 65535] * 0.045);
-      const a = 44 * v + noise[i & 65535] * 24;
+      const fold = Math.abs(grain((x + v * 26) / 57, (y + v * 35) / 80));
+      const vein = 1 / (1 + fold * fold * 6000);
+      const a = 75 * v + noise[i & 65535] * 22 + 37 * vein + 22 * Math.sin(x * 0.012 + y * 0.015 + v * 3);
+      pixels.data[i * 4] += Math.max(0, v) * 32;
       for (let k = 0; k < 3; k++) pixels.data[i * 4 + k] += a;
     }
   g.putImageData(pixels, 0, 0);
@@ -55,75 +57,107 @@ export function frost(ctx: Pen, w: number, h: number) {
     g.lineTo(x + dx, y + dy);
     if (!depth) return;
     for (let k = 1; k < 9; k++) {
-      const t = k / 10;
+      const t = (k + rand() * 0.49) / 10;
       for (const side of [-1, 1])
-        fern(x + t * dx, y + t * dy, angle + side * 1.04, len * (1 - t) * (0.22 + rand() * 0.35), depth - 1);
+        fern(
+          x + t * dx,
+          y + t * dy,
+          angle + side * (0.62 + rand() * 0.44),
+          len * (1 - t) * (0.22 + rand() * 0.35),
+          depth - 1,
+        );
     }
   }
-  for (let i = 0; i < 250; i++) {
+  for (let i = 0; i < 345; i++) {
     g.beginPath();
     const x = rand() * w,
       y = rand() * h;
-    fern(x, y, (Math.round(rand() * 6) * Math.PI) / 3 + 0.04 * rand(), 20 + rand() * 150, i % 4 ? 1 : 2);
+    fern(x, y, Math.atan2(cy - y, cx - x) + (rand() - 0.5) * 2.9, 10 + rand() ** 2 * 165, i % 4 ? 1 : 2);
     g.lineWidth = rand() * 1.4 + 0.35;
-    g.strokeStyle = i % 6 ? 'rgba(255,255,252,.48)' : 'rgba(93,85,79,.13)';
+    g.strokeStyle = i % 6 ? 'rgba(239,253,255,.52)' : 'rgba(6,68,120,.19)';
     g.stroke();
+  }
+  for (let i = 0; i < Math.round((w * h) / 190); i++) {
+    const x = rand() * w,
+      y = rand() * h,
+      r = 0.3 + rand() ** 6 * 2.6;
+    g.beginPath();
+    g.arc(x, y, r, 0, Math.PI * 2);
+    g.strokeStyle = '#eaffff7a';
+    g.lineWidth = 0.6;
+    g.stroke();
+    g.fillStyle = '#ffffff90';
+    g.fillRect(x - 0.4, y - r, 0.9, 0.9);
   }
   const paint = g.getImageData(0, 0, w, h);
   const frame = ctx.createImageData(w, h);
   const material = ctx.createPattern(glass, 'no-repeat')!;
   const pieces: { shape: Path2D; x: number; y: number; speed: number; spin: number; delay: number }[] = [];
-  // Adjacent rings share every vertex. Smaller shards at the impact point.
-  const count = 21,
-    radius = Math.hypot(cx, cy);
-  let inner: Point[] = Array.from({ length: count }, () => [cx, cy]);
-  const rays = inner.map((_, i) => ((i + rand() * 0.7) * Math.PI * 2) / count);
-  for (const r of [0.034, 0.09, 0.18, 0.32, 0.53, 0.81, 1.47]) {
-    const outer: Point[] = rays.map((angle) => {
-      const a = angle + (rand() - 0.5) * 0.075,
-        distance = r * radius * (0.82 + rand() * 0.34);
-      return [cx + Math.cos(a) * distance, cy + Math.sin(a) * distance];
-    });
-    for (let i = 0; i < count; i++) {
-      const j = (i + 1) % count;
-      const shape = new Path2D();
-      shape.moveTo(...inner[i]);
-      shape.lineTo(...outer[i]);
-      shape.lineTo(...outer[j]);
-      shape.lineTo(...inner[j]);
-      shape.closePath();
-      const x = (inner[i][0] + outer[j][0]) / 2,
-        y = (inner[i][1] + outer[j][1]) / 2;
-      pieces.push({
-        shape,
-        x,
-        y,
-        spin: rand() * 6 - 3,
-        speed: 0.35 + rand() * 1.15,
-        delay: r * 0.12 + rand() * 0.06,
-      });
+  // Clip a separate cell for each ice fragment. Density increases toward
+  // the impact so that the centre splinters and the perimeter peels off in slabs.
+  const radius = Math.hypot(cx, cy);
+  const seeds: Point[] = Array.from({ length: 148 }, (_, i) => {
+    if (i < 52) return [rand() * w, rand() * h];
+    const a = rand() * 2 * Math.PI,
+      r = rand() ** 2 * 0.87;
+    return [cx + cx * Math.cos(a) * r, cy + cy * Math.sin(a) * r];
+  });
+  for (const seed of seeds) {
+    const [x, y] = seed;
+    let polygon: Point[] = [
+      [0, 0],
+      [w, 0],
+      [w, h],
+      [0, h],
+    ];
+    for (const neighbor of seeds) {
+      if (seed === neighbor) continue;
+      const [nx, ny] = neighbor;
+      const signed = ([u, v]: Point) => (u - (nx + x) / 2) * (nx - x) + (v - (ny + y) / 2) * (ny - y);
+      const next: Point[] = [];
+      for (let i = 0; i < polygon.length; i++) {
+        const a = polygon[i],
+          b = polygon[(i + 1) % polygon.length];
+        const d = signed(a),
+          e = signed(b);
+        if (d <= 0) next.push(a);
+        if (d <= 0 !== e <= 0)
+          next.push([a[0] + ((b[0] - a[0]) * d) / (d - e), a[1] + ((b[1] - a[1]) * d) / (d - e)]);
+      }
+      polygon = next;
     }
-    inner = outer;
+    const shape = new Path2D();
+    polygon.forEach(([u, v], i) => (i ? shape.lineTo(u, v) : shape.moveTo(u, v)));
+    shape.closePath();
+    pieces.push({
+      shape,
+      x,
+      y,
+      spin: rand() * 6 - 3,
+      speed: 0.34 + rand() * 1.17,
+      delay: (Math.hypot(x - cx, y - cy) / radius) * 0.135 + rand() * 0.048,
+    });
   }
+  const rays = Array.from({ length: 14 }, (_, i) => ((i + rand() * 0.86) * Math.PI) / 7);
   const cracks = document.createElement('canvas');
   cracks.width = w;
   cracks.height = h;
   const lines = cracks.getContext('2d')!;
   for (const { shape } of pieces) {
-    lines.strokeStyle = '#392c2566';
-    lines.lineWidth = 2.3;
+    lines.strokeStyle = '#153f6b77';
+    lines.lineWidth = 1.45;
     lines.stroke(shape);
     lines.save();
     lines.translate(1, 1);
     lines.strokeStyle = '#fff';
-    lines.lineWidth = 1.2;
+    lines.lineWidth = 0.75;
     lines.stroke(shape);
     lines.restore();
   }
   for (let i = 0; i < 90; i++) {
     let x = cx,
       y = cy;
-    const a = rays[i % count],
+    const a = rays[i % rays.length],
       len = radius * (0.08 + rand() * 0.82);
     lines.beginPath();
     lines.moveTo(x, y);
@@ -133,19 +167,19 @@ export function frost(ctx: Pen, w: number, h: number) {
       y += (Math.sin(dir) * len) / 22;
       lines.lineTo(x, y);
     }
-    lines.strokeStyle = i % 3 ? '#fff9' : '#392c2570';
-    lines.lineWidth = 0.45 + rand() * 0.87;
+    lines.strokeStyle = i % 3 ? '#fff9' : '#082f52c4';
+    lines.lineWidth = 0.7 + rand() * 1.3;
     lines.stroke();
   }
   return (t: number) => {
     if (t < 1) {
-      const f = t * 1.22 - 0.02;
+      const f = t * 1.17 - 0.003;
       for (let i = 0; i < arrival.length; i++) {
         const v = (f - arrival[i]) * 6,
           k = i * 4;
         frame.data[k + 3] = 255 * clamp(v);
         if (v <= 0) continue;
-        const rim = 60 * clamp(1 - v);
+        const rim = 115 * clamp(1 - v);
         for (let c = 0; c < 3; c++) frame.data[k + c] = paint.data[k + c] + rim;
       }
       ctx.putImageData(frame, 0, 0);
@@ -178,6 +212,11 @@ export function frost(ctx: Pen, w: number, h: number) {
       ctx.translate(-p.x, -p.y);
       ctx.globalAlpha = clamp((1 - k) * 4);
       ctx.fill(p.shape);
+      ctx.save();
+      ctx.fillStyle = p.spin > 0 ? '#eafdff' : '#215485';
+      ctx.globalAlpha *= Math.abs(Math.sin(k * p.spin * 3.2)) * 0.55;
+      ctx.fill(p.shape);
+      ctx.restore();
       ctx.stroke(p.shape);
       ctx.restore();
     }

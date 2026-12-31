@@ -23,23 +23,15 @@
 <link rel="stylesheet" href="/machine/style.css">
 <!--portfolio-data-->
 <script src="/machine/app.js" defer></script><script src="/machine/arcade.js" defer></script><script src="/machine/terminal.js" defer></script><link rel="stylesheet" href="/machine/terminal.css"><link rel="stylesheet" href="/machine/studio.css"><link rel="stylesheet" href="/machine/experiences.css"><script src="/machine/studio.js" defer></script><script src="/machine/lab.js" defer></script><script src="/machine/os.js" defer></script><link rel="stylesheet" href="/machine/phosphor.css"><script src="/machine/phosphor.js" defer></script><script>
-    // Paint the matching transition cover before either document becomes visible.
     try {
-      const path = location.pathname.replace(/\/$/, '') || '/'
-      const dest = path === '/mountain' ? 'mountain' : path === '/byte' ? 'byte' : ''
-      const ticket = JSON.parse(sessionStorage.getItem('rp-flight') || 'null')
-      if (dest && ticket?.to === dest && Date.now() - ticket.at < 15000) {
-        document.documentElement.dataset.arriving = dest
-        setTimeout(() => delete document.documentElement.dataset.arriving, 6500)
+      if (location.pathname === '/') {
+        if (/^#(home|projects|skills|resume|base|summit)$/.test(location.hash))
+          location.replace('/mountain' + location.search + location.hash)
+        else if (!location.hash && localStorage.getItem('rp-world') === 'mountain')
+          location.replace('/mountain' + location.search)
       }
-      sessionStorage.removeItem('rp-flight')
-      if (path === '/' && !location.hash && localStorage.getItem('rp-world') === 'mountain')
-        location.replace('/mountain' + location.search)
-      if (path === '/' && /^#(home|projects|skills|resume|base|summit)$/.test(location.hash))
-        location.replace('/mountain' + location.search + location.hash)
-    } catch { /* Private browsing can block storage. */ }
+    } catch { /* Storage can be blocked. */ }
   </script>
-  <style>html[data-arriving]::after{content:'';position:fixed;inset:0;z-index:2147483646;background:#100c09}html[data-arriving="mountain"]::after{background:#e8e3dc}</style>
   <script type="module" src="/src/worlds/index.ts"></script>
 </head>
 <body id="top">
@@ -47,8 +39,8 @@
 <header><div class="wrap bar">
 <a href="#top" class="brand" aria-label="Rajat Pandey, home"><canvas width="156" height="78" aria-hidden="true"></canvas></a>
 <nav aria-label="Sections" id="links"><a href="#work">Work</a><a href="#about">About</a><a href="#journey">Journey</a><a href="#contact">Contact</a></nav>
-<button class="world-toggle" data-switch aria-label="Switch world" title="Switch world (Shift + W)" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m2 19 8-14 5 9 3-5 5 10H2Zm5-9 3 2 3-2"/></svg><span>Switch world</span></button>
-<div class="row tools"><button id="sound" aria-pressed="false"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span>Sound off</span></button>
+<button class="world-toggle" data-switch aria-label="Switch world" title="Enter Mountain Mode (Shift + W)" aria-keyshortcuts="Shift+W"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m2 19 8-14 5 9 3-5 5 10H2Zm5-9 3 2 3-2"/></svg><span>Switch world</span></button>
+<div class="row tools"><button id="sound" aria-pressed="true"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span>Sound on</span></button>
 <button class="hardware" data-settings title="Studio settings" aria-label="Studio settings"><i data-icon="settings"></i></button>
 <button id="cup" data-badges class="hardware" title="Achievements" aria-label="Achievements"><i data-icon="cup"></i></button>
 <button class="launch" id="terminalKey" aria-haspopup="dialog" aria-keyshortcuts="T"><span aria-hidden="true">&gt;_</span> Terminal</button>
@@ -169,8 +161,8 @@
 <dialog id="game" aria-labelledby="gameTitle"><div class="dialogbar row"><span id="gameTitle" class="mono">RP–27 / Packet Drop</span><button data-close aria-label="Close game"><i data-icon="close"></i></button></div>
 <div class="gamebody"><div class="scoreboard row mono"><span id="score">Score 0</span><span id="lives">Lives 3</span><span id="best">Best 0</span></div>
 <div class="console"><canvas id="playfield" width="640" height="420" aria-label="Packet Drop game field"></canvas>
-<div id="overlay"><h2>Packet Drop</h2><p>Catch 10 gold packets. Dodge red bugs.</p><button class="btn primary" id="start">Start game</button></div></div>
-<div class="row instructions"><span>Drag or use A / D or the arrow keys to move.</span><button id="pause" disabled>Pause</button></div></div></dialog>
+<div id="overlay"><h2>Packet Drop</h2><p>Catch gold. Dodge bugs. Pink diamonds pull gold your way.</p><button class="btn primary" id="start">Start game</button></div></div>
+<div class="row instructions"><span>Drag or use ← →. Catch 4 in a row for a shield.</span><button id="pause" disabled>Pause</button></div></div></dialog>
 
 <dialog id="lab" aria-labelledby="labName" class="studioDialog">
  <div class="dialogbar row"><span id="labName" class="mono">Project demo</span><button data-close aria-label="Eject disk" title="Eject disk"><i data-icon="close"></i></button></div>

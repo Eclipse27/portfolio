@@ -20,9 +20,9 @@ const SPEED = 72;                     // walking speed, scene units per second
 const START = [112, 78, 44];          // front climber first
 const GOAL = [466, 436, 406];
 const LOOK = [
-  { helmet: '#f4a86e', jacket: '#544741' },
+  { helmet: '#f4a86e', jacket: '#2b4c78' },
   { helmet: '#ffd166', jacket: '#a23e48' },
-  { helmet: '#ffba6c', jacket: '#64544d' },
+  { helmet: '#7cf5c8', jacket: '#3d5a80' },
 ];
 
 type State = 'wait' | 'walk' | 'across' | 'fall' | 'gone';
@@ -33,14 +33,14 @@ function Climber({ g, look, walking }: { g: Guy; look: (typeof LOOK)[number]; wa
   return (
     <g transform={`translate(${g.x} ${g.y}) rotate(${g.rot})`} opacity={g.op} className={`rig-guy${walking ? ' walking' : ''}`}>
       <g transform="translate(-10 -28)">
-        <path className="leg l1" d="M9 19 L7 28" stroke="#27211e" strokeWidth="2.4" strokeLinecap="round" />
-        <path className="leg l2" d="M11 19 L13 28" stroke="#27211e" strokeWidth="2.4" strokeLinecap="round" />
-        <rect x="4" y="10" width="5" height="8" rx="1.5" fill="#6a5a52" />
+        <path className="leg l1" d="M9 19 L7 28" stroke="#1b2333" strokeWidth="2.4" strokeLinecap="round" />
+        <path className="leg l2" d="M11 19 L13 28" stroke="#1b2333" strokeWidth="2.4" strokeLinecap="round" />
+        <rect x="4" y="10" width="5" height="8" rx="1.5" fill="#55606e" />
         <rect x="7" y="10" width="7" height="10" rx="2" fill={look.jacket} />
         <circle cx="11" cy="7" r="3.2" fill="#d8a07a" />
         <path d="M7.6 6.6 a3.4 3.4 0 0 1 6.8 0 z" fill={look.helmet} />
         <path d="M13 12 L17 15" stroke={look.jacket} strokeWidth="2.2" strokeLinecap="round" />
-        <path d="M17 15 L18 8 L20 9" stroke="#ecc8b7" strokeWidth="1.2" fill="none" />
+        <path d="M17 15 L18 8 L20 9" stroke="#c9d4e2" strokeWidth="1.2" fill="none" />
       </g>
     </g>
   );
@@ -137,10 +137,10 @@ export default function CrevasseRig({ children }: { children: ReactNode }) {
       <svg className="rig-scene" viewBox={`0 0 ${VW} ${VH}`} aria-hidden>
         <defs>
           <linearGradient id="rigRock" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#895c49" /><stop offset="1" stopColor="#2b1b1b" />
+            <stop offset="0" stopColor="#5D7DA6" /><stop offset="1" stopColor="#18294A" />
           </linearGradient>
           <linearGradient id="rigGap" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#171213" stopOpacity="0" /><stop offset="1" stopColor="#100d0c" />
+            <stop offset="0" stopColor="#0B1730" stopOpacity="0" /><stop offset="1" stopColor="#050913" />
           </linearGradient>
         </defs>
         <rect x={GAP_L} y={LEDGE} width={GAP_R - GAP_L} height={VH - LEDGE} fill="url(#rigGap)" />
@@ -148,27 +148,27 @@ export default function CrevasseRig({ children }: { children: ReactNode }) {
         {S.guys.map((g, i) => (g.s === 'fall' || g.s === 'gone') && <Climber key={i} g={g} look={LOOK[i]} walking={false} />)}
         {/* rocks */}
         <path d={`M0 ${VH} L0 96 L14 84 L30 ${LEDGE} L${GAP_L} ${LEDGE} L${GAP_L + 6} 104 L${GAP_L - 4} 114 L${GAP_L + 4} ${VH} Z`} fill="url(#rigRock)" />
-        <path d={`M8 88 L30 ${LEDGE - 6} L${GAP_L - 2} ${LEDGE - 5} L${GAP_L + 2} ${LEDGE + 4} L${GAP_L - 30} ${LEDGE + 2} L90 ${LEDGE + 7} L52 ${LEDGE + 3} L24 ${LEDGE + 9} Z`} fill="#ffecd8" opacity="0.92" />
+        <path d={`M8 88 L30 ${LEDGE - 6} L${GAP_L - 2} ${LEDGE - 5} L${GAP_L + 2} ${LEDGE + 4} L${GAP_L - 30} ${LEDGE + 2} L90 ${LEDGE + 7} L52 ${LEDGE + 3} L24 ${LEDGE + 9} Z`} fill="#F5FAFF" opacity="0.92" />
         <path d={`M${VW} ${VH} L${VW} 92 L${VW - 18} 82 L${VW - 40} ${LEDGE} L${GAP_R} ${LEDGE} L${GAP_R - 7} 110 L${GAP_R + 3} 116 L${GAP_R - 4} ${VH} Z`} fill="url(#rigRock)" />
-        <path d={`M${GAP_R - 2} ${LEDGE + 4} L${GAP_R + 2} ${LEDGE - 5} L${VW - 40} ${LEDGE - 6} L${VW - 12} 86 L${VW - 46} ${LEDGE + 8} L${GAP_R + 60} ${LEDGE + 3} L${GAP_R + 26} ${LEDGE + 8} Z`} fill="#ffecd8" opacity="0.92" />
+        <path d={`M${GAP_R - 2} ${LEDGE + 4} L${GAP_R + 2} ${LEDGE - 5} L${VW - 40} ${LEDGE - 6} L${VW - 12} 86 L${VW - 46} ${LEDGE + 8} L${GAP_R + 60} ${LEDGE + 3} L${GAP_R + 26} ${LEDGE + 8} Z`} fill="#F5FAFF" opacity="0.92" />
         {/* pulley post */}
         <path d={`M${PULLEY.x} ${PULLEY.y} L${PULLEY.x} ${LEDGE}`} stroke="#8a6a4a" strokeWidth="4" strokeLinecap="round" />
         {/* ropes: ladder tip -> pulley -> card; left tether to the card */}
         <path d={`M${tip.x} ${tip.y} L${PULLEY.x} ${PULLEY.y} L${VW - 24} ${cardTop}`} stroke="#d9c7a3" strokeWidth="1.6" fill="none" />
         <path d={`M40 ${LEDGE + 10} Q 44 ${(LEDGE + 10 + cardTop) / 2 + sag} 40 ${cardTop}`} stroke="#d9c7a3" strokeWidth="1.6" fill="none" />
-        <circle cx={PULLEY.x} cy={PULLEY.y} r="6" fill="#413732" stroke="#ecc8b7" strokeWidth="1.5" />
+        <circle cx={PULLEY.x} cy={PULLEY.y} r="6" fill="#2a3a55" stroke="#c9d4e2" strokeWidth="1.5" />
         {/* ladder */}
         <g transform={`translate(${HINGE.x} ${HINGE.y}) rotate(${angle})`}>
           <path d={`M0 -4 L${-LADDER} -4 M0 3 L${-LADDER} 3`} stroke="#b07a46" strokeWidth="3" strokeLinecap="round" />
           {Array.from({ length: 15 }, (_, k) => <path key={k} d={`M${-8 - k * 15.5} -4 L${-8 - k * 15.5} 3`} stroke="#d89a5c" strokeWidth="2" />)}
         </g>
-        <circle cx={HINGE.x} cy={HINGE.y} r="3.5" fill="#ecc8b7" />
+        <circle cx={HINGE.x} cy={HINGE.y} r="3.5" fill="#c9d4e2" />
         {/* climbers on solid ground or the ladder */}
         {S.guys.map((g, i) => g.s !== 'fall' && g.s !== 'gone' && <Climber key={i} g={g} look={LOOK[i]} walking={g.s === 'walk'} />)}
         {waiting && (
           <g className="rig-help" transform={`translate(${S.guys[0].x + 6} ${LEDGE - 44})`}>
-            <rect x="-4" y="-13" width="44" height="18" rx="9" fill="#ffecd8" />
-            <text x="18" y="0" textAnchor="middle" fontSize="11" fontWeight="700" fill="#171213">help?</text>
+            <rect x="-4" y="-13" width="44" height="18" rx="9" fill="#F5FAFF" />
+            <text x="18" y="0" textAnchor="middle" fontSize="11" fontWeight="700" fill="#0B1730">help?</text>
           </g>
         )}
       </svg>

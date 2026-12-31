@@ -88,14 +88,13 @@ function animate(ms){
  frameTime=ms;const t=quiet?0:ms/1000;face(t);backdrop(t);dirty=false;
 }
 requestAnimationFrame(animate);
-// Packet Drop. Play with a pointer or keyboard. No background audio.
+// Packet Drop. Play with a pointer or keyboard.
 const game=$('#game'),field=$('#playfield'),pen=field.getContext('2d'),overlay=$('#overlay'),start=$('#start'),pauseButton=$('#pause');
 const bug=['0100010','0010100','0111110','1101011','1111111','1011101','0100010'];
 let score=0,lives=3,high=Number(read('packet-best',0)),player,target,drops,phase='idle',last,elapsed,spawn,raf,left=false,right=false;
 function updateScore(){$('#score').textContent='Score '+score;$('#lives').textContent='Lives '+lives;$('#best').textContent='Best '+high}
-function resetGame(){score=0;lives=3;player=target=320;left=right=false;drops=[];elapsed=0;spawn=.3;updateScore()}
 function openGame(){
- resetGame();phase='idle';showOverlay('Packet Drop','Catch 10 gold packets. Dodge red bugs.','Start game');drawGame();game.showModal();start.focus({preventScroll:true})
+ resetGame();phase='idle';showOverlay('Packet Drop','Catch gold. Dodge bugs. Pink diamonds pull gold your way.','Start game');drawGame();game.showModal();start.focus({preventScroll:true})
 }
 // The studio distinguishes single taps from the desktop shortcut.
 function showOverlay(title,msg,action){overlay.hidden=false;overlay.querySelector('h2').textContent=title;overlay.querySelector('p').textContent=msg;start.textContent=action;pauseButton.disabled=true}
@@ -118,29 +117,92 @@ addEventListener('keydown',e=>{
  if(!e.repeat&&(e.code==='Space'||e.code==='KeyP')){ if(phase==='running')pause();else launch() }
 });
 addEventListener('keyup',e=>{if(e.code==='ArrowLeft'||e.code==='KeyA')left=false;if(e.code==='ArrowRight'||e.code==='KeyD')right=false});
+let streak, shield, chargedUntil, dropNumber, sparks, alertText, alertUntil, lane;
+function waveNumber() { return 1+Math.floor(score/10) }
+function resetGame(){
+ score=0;lives=3;player=target=lane=320;left=right=false;drops=[];elapsed=0;spawn=.3;
+ streak=dropNumber=chargedUntil=alertUntil=0;shield=false;sparks=[];updateScore()
+}
+function flashPacket(x,color,label){
+ alertText=label;alertUntil=elapsed+.77;
+ if(!quiet)for(let i=0;i<14;i++)sparks.push({x,y:365,v:(Math.random()-.5)*330,u:-80-Math.random()*180,color,time:.4});
+}
+function nextPacket(){
+ const wave=waveNumber();
+ dropNumber++;
+ const magnet=dropNumber%7===5;
+ const bad=!magnet&&dropNumber>3&&Math.random()<Math.min(.39,.19+.04*wave);
+ const speed=163+Math.min(160,elapsed*2.6+13*(wave-1));
+ const reach=Math.min(255,spawnInterval() * 390);
+ lane=dropNumber===1?320:Math.max(42,Math.min(598,lane+(Math.random()*2-1)*reach));
+ drops.push({x:lane,base:lane,y:-20,bad,magnet,speed,weave:bad&&wave>1?Math.min(90,wave*24):0});
+ spawn=spawnInterval()
+}
+function spawnInterval(){return Math.max(.48,.91-elapsed*.006-(waveNumber()-1)*.05)}
 function step(ms){
- if(phase!=='running')return;let dt=Math.min((ms-last)*.001,.04);last=ms;elapsed+=dt;spawn-=dt;
+ if(phase!=='running')return;
+ let dt=Math.min((ms-last)*.001,.06);last=ms;elapsed+=dt;spawn-=dt;
  if(left||right)target=player+(+right-left)*530*dt;
  player=Math.max(42,Math.min(598,player+Math.max(-750*dt,Math.min(750*dt,target-player))));
- if(spawn<=0){let bad=elapsed>3&&Math.random()<.29;drops.push({x:28+Math.random()*584,y:-20,bad,speed:150+Math.min(170,elapsed*4)});spawn=Math.max(.49,.95-elapsed*.015)}
+ if(spawn<=0)nextPacket();
+ for(let s of sparks){s.x+=s.v*dt;s.y+=s.u*dt;s.u+=660*dt;s.time-=dt}
+ sparks=sparks.filter(s=>s.time>0);
  for(let item of drops){
- item.y+=dt*item.speed;
- const hit=item.y>=354&&item.y<386&&Math.abs(player-item.x)<54;
- if(hit||item.y>410){item.gone=true;if(hit&&!item.bad){score++;if(score===10){window.machineUI?.unlock('bug');fx(860,.2,.09,1700)}fx(500,.08,.09,1450)}else if(hit||!item.bad){lives--;fx(145,.15,.17,55)}updateScore();if(!lives){finish();return}}
+   item.y+=dt*item.speed;
+   if(item.weave)item.x=Math.max(24,Math.min(616,item.base+item.weave*Math.sin(item.y*.024)));
+   if(!item.bad&&!item.magnet&&elapsed<chargedUntil&&item.y>155)
+     item.x+=(player-item.x)*(1-Math.exp(-dt*10));
+   const hit=item.y>=350&&item.y<391&&Math.abs(player-item.x)<54;
+   if(!hit&&item.y<=411)continue;
+   item.gone=true;
+   if(item.magnet){
+     if(hit){chargedUntil=elapsed+5;flashPacket(player,'#ff82b3','MAGNET +5s');fx(280,.25,.08,1320)}
+   }else if(hit&&!item.bad){
+     score++;streak++;
+     if(score===10)window.machineUI?.unlock('bug');
+     let message='+1';
+     if(streak%4===0&&!shield){shield=true;message='SHIELD UP'}
+     if(score%10===0)message='WAVE '+waveNumber();
+     flashPacket(player,'#ffba51',message);
+     fx(440+streak%4*65,message==='+1'?.08:.23,.08,score%10?1050:1730);
+   }else if(hit||!item.bad){
+     streak=0;
+     if(shield){shield=false;flashPacket(player,'#fff1bd','BLOCKED');fx(480,.14,.08,210)}
+     else{lives--;flashPacket(player,'#ff6454','−1 LIFE');fx(145,.15,.14,55)}
+   }
+   updateScore();if(!lives){finish();return}
  }
  drops=drops.filter(o=>!o.gone);drawGame();raf=requestAnimationFrame(step)
 }
 function drawGame(){
- let c=pen;c.clearRect(0,0,640,420);c.fillStyle='#f3aa4838';
- for(let i=16;i<640;i+=30)for(let j=10;j<420;j+=30)c.fillRect(i,j,2,2);
- for(let o of drops){if(o.bad)sprite(c,bug,o.x-17,o.y-17,5,'#ff453c');else{c.fillStyle='#ffc65a';c.fillRect(o.x-13,o.y-13,26,26);c.fillStyle='#744310';c.fillRect(o.x-6,o.y-6,12,12)}}
- sprite(c,['10000000001','11111111111','10110101101','01111111110'],player-44,366,8,'#ffab54')
+ const c=pen;c.clearRect(0,0,640,420);c.save();c.fillStyle='#f3aa4838';
+ for(let i=16;i<640;i+=30)for(let j=(quiet?10:elapsed*45%30);j<420;j+=30)c.fillRect(i,j,2,2);
+ c.beginPath();c.rect(0,46,640,374);c.clip();
+ for(let o of drops){
+   if(o.bad)sprite(c,bug,o.x-17,o.y-17,5,'#ff453c');
+   else if(o.magnet){
+     c.save();c.translate(o.x,o.y);c.rotate(Math.PI/4);c.fillStyle='#ff82b3';c.fillRect(-15,-15,30,30);
+     c.rotate(-Math.PI/4);sprite(c,['10001','11011','10101','10001','10001'], -8,-7,3,'#270919');c.restore()
+   }else{
+     c.fillStyle='#ffc65a26';c.fillRect(o.x-13,o.y-42,26,36);
+     c.fillStyle='#ffc65a';c.fillRect(o.x-13,o.y-13,26,26);c.fillStyle='#744310';c.fillRect(o.x-6,o.y-6,12,12)
+   }
+ }
+ for(const s of sparks){c.fillStyle=s.color;c.fillRect(s.x,s.y,5,5)}
+ if(shield){c.lineWidth=4;c.strokeStyle='#fff1bd';c.beginPath();c.arc(player,380,54,Math.PI,2*Math.PI);c.stroke()}
+ sprite(c,['10000000001','11111111111','10110101101','01111111110'],player-44,366,8,elapsed<chargedUntil?'#ff82b3':'#ffab54');
+ c.restore();c.save();c.font='bold 21px monospace';c.fillStyle='#ffd597';
+ c.fillText('WAVE '+waveNumber(),20,32);c.textAlign='center';
+ c.fillText(shield?'SHIELD ON':'SHIELD '+streak%4+'/4',320,32);
+ if(elapsed<alertUntil){c.fillStyle='#ffeedb';c.fillText(alertText,Math.max(90,Math.min(550,player)),302+22*(alertUntil-elapsed))}
+ c.textAlign='right';c.fillStyle=elapsed<chargedUntil?'#ff82b3':'#ffd597';
+ c.fillText(elapsed<chargedUntil?'MAGNET '+Math.ceil(chargedUntil-elapsed)+'s':'STREAK '+streak,620,32);c.restore();
 }
 // Byte comes back to greet the visitor at the bottom of the page.
 const companion=$('#companion'),buddy=companion.querySelector('canvas').getContext('2d');
 companion.onclick=openGame;
 let walking=false,foot=0;
-const visitor=()=>{if(!walking||document.hidden)return;buddy.clearRect(0,0,34,34);
+const visitor=()=>{if(!walking||document.hidden||document.getElementById("other-world"))return;buddy.clearRect(0,0,34,34);
  const nod=quiet?0:Math.floor(foot/2)%2;
  const joy=companion.matches(':hover,:focus-visible')&&!quiet;
  buddy.fillStyle='#fff0dc';buddy.fillRect(6,11+nod,22,15);buddy.fillRect(8,10+nod,18,17);

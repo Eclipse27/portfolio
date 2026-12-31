@@ -38,37 +38,63 @@ $('#lightMode').onchange=e=>{set('light',light=e.target.value);lighting()};
 $('#rainMode').onclick=()=>{rainy=!rainy;set('rain',rainy?'on':'off');sync();dirty=true;root.classList.toggle('rainy',rainy)};
 $('#motionMode').onclick=()=>$('#reduce').click();
 $('#reduce').addEventListener('click',()=>{sync();dirty=true;updateRun()});
-const music=new Audio();music.preload='none';music.loop=true;music.src='/machine/studio.mp3';let musicOn=false;
+const music=new Audio();music.preload='none';music.loop=true;music.src='/machine/studio.mp3';let musicOn=read('rp-sound','1')!=='0'&&get('music','1')!=='0';
+let activeWorld=window.frameElement?.id!=='world-frame', started=false;
+function rememberAudio(){
+ write('rp-sound',sound||musicOn?'1':'0');
+ if(sound||musicOn){set('music',musicOn?'1':'0');set('effects',sound?'1':'0')}
+}
 const volume=$('#loud');volume.value=get('volume','38');music.volume=volume.value/100;
 volume.oninput=()=>{music.volume=volume.value/100;set('volume',volume.value)};
 function song(enable){
  musicOn=enable;sync();
- if(enable)music.play().catch(e=>{if(e.name!=='AbortError'){musicOn=false;sync();notice('This browser could not play the soundtrack.')}});else music.pause()
+ if(enable)music.play().catch(e=>{if(e.name==='NotAllowedError'){started=false;return}if(e.name!=='AbortError'){musicOn=false;sync();notice('This browser could not play the soundtrack.')}});else music.pause()
 }
 const sounds=[];
 function effects(enable){
  try{
   if(enable){
-   audio??=new AudioContext();audio.resume();
+   window.startEffects();
    if(!sounds.length)for(const path of ['/machine/key0.783.wav','/machine/key2.41.wav'])fetch(path).then(r=>r.arrayBuffer()).then(bytes=>audio.decodeAudioData(bytes)).then(buf=>sounds.push(buf)).catch(()=>{});
   }
   sound=enable;fx(530,.13,.05,870)
  }catch{sound=false;notice('Effects are unavailable in this browser.')}
  sync()
 }
-$('#songMode').onclick=()=>song(!musicOn);$('#keyMode').onclick=()=>effects(!sound);
+function startAudio(){
+ if(!activeWorld||started||(!sound&&!musicOn))return;
+ started=true;
+ if(sound)effects(true);
+ if(musicOn)song(true);
+}
+function unlockAudio(e){
+ if(activeWorld&&sound&&audio?.state==='suspended')audio.resume();
+ if(e.target.closest?.('#sound,#songMode,#keyMode,[data-switch]'))return;
+ startAudio();
+}
+for(const event of ['pointerdown','keydown','click'])document.addEventListener(event,unlockAudio,true);
+window.addEventListener('world:leave',()=>{activeWorld=started=false;music.pause();audio?.suspend()});
+window.addEventListener('world:enter',()=>{
+ activeWorld=true;
+ const allowed=read('rp-sound','1')!=='0';
+ sound=allowed&&get('effects','1')!=='0';
+ musicOn=allowed&&get('music','1')!=='0';
+ sync();startAudio();dirty=true
+});
+$('#songMode').onclick=()=>{song(!musicOn);rememberAudio();startAudio()};
+$('#keyMode').onclick=()=>{effects(!sound);rememberAudio();startAudio()};
 $('#sound').onclick=()=>{
- const enable=!sound&&!musicOn;effects(enable);song(enable)
+ const enable=!sound&&!musicOn;started=enable;effects(enable);song(enable);rememberAudio()
 };
 function clack(deep=false){
- if(!sound||!sounds.length)return;
+ if(!activeWorld||!sound||!sounds.length)return;
  const node=audio.createBufferSource(),gain=audio.createGain();node.buffer=sounds[deep?1:0]||sounds[0];
  node.playbackRate.value=(deep?.93:1)+Math.random()*.09;
  gain.gain.value=.59;node.connect(gain).connect(audio.destination);node.start()
 }
 ui.clack=clack;
 document.addEventListener('keydown',e=>{if(!e.repeat&&!e.ctrlKey&&!e.metaKey&&(e.key.length===1||['Enter','Backspace'].includes(e.key)))clack(e.key==='Enter'||e.key===' ')});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)music.pause();else if(musicOn)song(true)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)music.pause();else if(activeWorld&&musicOn&&started)song(true)});
 // A seeded view across the water. All details are drawn at the pixel grid.
 function coast(canvas,lit,offset=0){
  const c=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
