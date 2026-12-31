@@ -1,9 +1,11 @@
 import './worlds.css';
+import { initialize } from './explorer';
 import { inject } from '@vercel/analytics';
 import { binary, frost } from './film';
 import { crossingSound } from './soundtrack';
 import { unlock } from '../lib/eggs';
 
+initialize();
 const root = document.documentElement;
 const home = root.dataset.world === 'mountain' ? 'mountain' : 'byte';
 const other = home === 'mountain' ? 'byte' : 'mountain';
@@ -57,7 +59,8 @@ function switchWorld() {
   const doc = source.document;
   const ice = dest === 'mountain';
   const enabled = doc.querySelector('#sound,.sound-btn')?.getAttribute('aria-pressed') === 'true';
-  const quiet = reduced.matches || doc.documentElement.classList.contains('quiet');
+  const quiet =
+    reduced.matches || root.classList.contains('rp-lite') || doc.documentElement.classList.contains('quiet');
   busy = true;
   try {
     localStorage.setItem('rp-world', dest);
@@ -217,6 +220,15 @@ if (embedded) {
     parent.history.replaceState({ world: home }, '', location.pathname + location.hash),
   );
 } else {
+  document.addEventListener('visibilitychange', () => {
+    if (busy || location.pathname.startsWith('/projects/')) return;
+    const mountain = (viewer ? other : home) === 'mountain';
+    document.title = document.hidden
+      ? mountain
+        ? 'Base camp is waiting · RP'
+        : 'Byte is napping · RP'
+      : frame?.contentDocument?.title || title;
+  });
   addEventListener('pageshow', (event) => {
     // A restored back-forward cache entry can contain an interrupted transition.
     if (

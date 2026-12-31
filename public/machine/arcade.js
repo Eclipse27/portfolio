@@ -84,7 +84,7 @@ function backdrop(t){
 }
 function animate(ms){
  requestAnimationFrame(animate);
- if(!visible||document.hidden||(!dirty&&(quiet||ms-frameTime<32||$('dialog[open]'))))return;
+ if(!visible||document.hidden||(!dirty&&(quiet||document.documentElement.classList.contains("rp-lite")||ms-frameTime<32||$('dialog[open]'))))return;
  frameTime=ms;const t=quiet?0:ms/1000;face(t);backdrop(t);dirty=false;
 }
 requestAnimationFrame(animate);

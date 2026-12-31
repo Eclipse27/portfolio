@@ -76,7 +76,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 $$('.feature,.sectionTitle,.event,.bio,.picture,.category,.award').forEach(e=>{e.classList.add('reveal');io.observe(e)});
 function toast(t){const o=$('#toast');o.textContent=t;o.classList.add('visible');clearTimeout(toast.timer);toast.timer=setTimeout(()=>o.classList.remove('visible'),2300)}
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(P.email);toast('Email address copied')}catch{let range=document.createRange();range.selectNodeContents($('.inbox a'));getSelection().removeAllRanges();getSelection().addRange(range);toast('Address selected. Use Copy.')}};
-$$('dialog:not(#crossing)').forEach(d=>{d.querySelector('[data-close]').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d){let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})});
+$$('dialog:not(#crossing,#rp-panel,#other-world)').forEach(d=>{d.querySelector('[data-close]').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d){let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})});
 const paragraphs=xs=>xs.map(s=>'<p>'+safe(s)+'</p>').join('');
 const bullets=xs=>'<ul>'+xs.map(s=>'<li>'+safe(s)+'</li>').join('')+'</ul>';
 const blocks=xs=>xs.map(o=>'<h4>'+safe(o.title)+'</h4><p>'+safe(o.text)+'</p>').join('');
@@ -94,7 +94,7 @@ function showCase(i){
 const palette=$('#commands'),q=$('#query');
 let options=[],index=0;
 function search(){
- const items=[['Mountain Mode','Switch world',()=>window.dispatchEvent(new Event('world:switch'))],...(window.machineUI?.actions||[]),['Byte Terminal','Interactive',()=>openTerminal()],...['Work','About','Journey','Contact'].map(x=>[x,'Page',()=>{location.hash=x.toLowerCase()}]),['Résumé','PDF',()=>{window.machineUI?.resume();window.open('/resume.pdf','_blank','noopener')}],['Play Packet Drop','Game',()=>openGame()],['Toggle motion','Setting',()=>$('#reduce').click()],...ps.map((p,i)=>[p.name,i<2?'Case study':'Project',()=>{if(i<2)showCase(1-i);else{filter(0);const el=$('#project-'+i);el.open=true;el.scrollIntoView({block:'center'})}},p.stack.join(' ')])];
+ const items=[...['Hiring overview','Motherboard','Architecture','Visitor log'].map((name,i)=>[name,'Explore',()=>window.dispatchEvent(new CustomEvent('rp:open',{detail:['brief','board','map','kit'][i]}))]),['Mountain Mode','Switch world',()=>window.dispatchEvent(new Event('world:switch'))],...(window.machineUI?.actions||[]),['Byte Terminal','Interactive',()=>openTerminal()],...['Work','About','Journey','Contact'].map(x=>[x,'Page',()=>{location.hash=x.toLowerCase()}]),['Résumé','PDF',()=>{window.machineUI?.resume();window.open('/resume.pdf','_blank','noopener')}],['Play Packet Drop','Game',()=>openGame()],['Toggle motion','Setting',()=>$('#reduce').click()],...ps.map((p,i)=>[p.name,i<2?'Case study':'Project',()=>{if(i<2)showCase(1-i);else{filter(0);const el=$('#project-'+i);el.open=true;el.scrollIntoView({block:'center'})}},p.stack.join(' ')])];
  options=items.filter(o=>(o[0]+' '+o[1]+' '+(o[3]||'')).toLowerCase().includes(q.value.trim().toLowerCase()));index=0;
  $('#results').innerHTML=options.map((o,i)=>'<button class="'+(!i?'chosen':'')+'">'+o[0]+'<small>'+o[1]+'</small></button>').join('')||'<p>No matches. Try a project or technology.</p>';
  $$('#results button').forEach((b,i)=>b.onclick=()=>{palette.close();options[i][2]()});$('#results').scrollTop=0;

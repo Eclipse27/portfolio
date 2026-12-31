@@ -2,6 +2,15 @@
 
 Two ways to explore my work. **Byte Machine** opens on the first visit. **Mountain Mode** starts at base camp and climbs to sunrise. Click **Switch world** to go straight to the other side, press Shift + W, or type `mountain` in Byte Terminal and `byte` in the base camp terminal.
 
+## Visitor features
+
+- **I’m hiring** opens project evidence, technical skills, source links and contact options. Select a project and choose **Explore architecture** for an interactive system map.
+- **Byte** in the corner opens the shared visitor log. Both games, both sets of discoveries and the PNG visitor card read this browser’s local data. Terminal visitor names stay in this tab, and the optional summit initials stay on this device.
+- Use `architecture nourishnet`, `simulate interview`, `why-hire-rajat` and `unlock secrets` in either terminal. Byte also understands a small set of project questions. All responses are curated and run locally.
+- Press F2 on Byte for the hidden BIOS. Type `motherboard` to see skills by chip.
+- Collect the frozen USB at Skills in Mountain, then connect it in Byte’s visitor log. The Void requires the connected drive, two Mountain discoveries including the drive, and a Byte badge or secret. The two-way switch stays direct. Performance mode skips the crossing and reduces ambient effects.
+- Vercel serves `public/404.html` for missing pages. When adding a new case slug, update `vercel.json` alongside the case record.
+
 ## Routes and motion
 
 - `/` uses the last choice saved on this device, defaulting to Byte. Direct paths `/byte` and `/mountain` always show the requested world.

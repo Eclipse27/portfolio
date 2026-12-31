@@ -1,7 +1,7 @@
 // Byte is a portfolio command interpreter. It never executes visitor-supplied code.
 (()=>{
 const win=$('#terminal'),line=$('#line'),log=$('#output'),viewport=$('.scrollback');
-const keys=['help','mountain','about','projects','role','role cloud','role backend','role ml','role frontend','skills','contact','resume','journey','research','github','linkedin','name','pass','play','whoami','ls','history','clear','reset','exit','sudo hire rajat','os','tour','badges','studio','demo','fixes'];
+const keys=['help','experience','coffee','why-hire-rajat','architecture nourishnet','architecture fraudlens','architecture energy','simulate interview','unlock secrets','motherboard','void','bios','mountain','about','projects','role','role cloud','role backend','role ml','role frontend','skills','contact','resume','journey','research','github','linkedin','name','pass','play','whoami','ls','history','clear','reset','exit','sudo hire rajat','os','tour','badges','studio','demo','fixes'];
 const briefs={
  cloud:['Cloud & DevOps','AWS deployment, observability and recovery when services go offline.',[
  [0,'Deployed a React site to S3 and a FastAPI service behind API Gateway and Elastic Beanstalk. Resolved memory pressure on the instance during XGBoost installation.'],
@@ -25,7 +25,10 @@ const roles=()=>cmds([['role cloud','Cloud'],['role backend','Backend'],['role m
 const identity=()=>visitorName||'guest';
 let visitorName='',history=[],index=0,draft='',lastRole='';
 function alias(){return identity().toLowerCase().split(/\s/)[0]}
+try{visitorName=sessionStorage.getItem('rp-guest')||''}catch{}
+personalize();
 function personalize(){
+ try{sessionStorage.setItem('rp-guest',visitorName)}catch{}
  $('#alias').textContent=alias();
  $('#greeting').textContent=visitorName?'Welcome, '+visitorName+'!':'Hi, I’m Byte.';
 }
@@ -75,8 +78,9 @@ const contact=()=>'<p>Rajat is open to software and cloud roles across India.</p
  '<a href="mailto:'+P.email+'">Email Rajat</a>'+anchor('LinkedIn',P.linkedin)+anchor('GitHub',P.github)+'</div><p>'+P.email+'</p>';
 function docs(){
  return '<h3>Command guide</h3><div class="commandTable">'+[
+ ['why-hire-rajat','See the hiring overview'],['simulate interview','Ask about engineering decisions'],['architecture nourishnet','Explore a system map'],['motherboard','Inspect the hardware'],['unlock secrets','Find the shared visitor log'],
  ['mountain','Switch to Mountain Mode'],['os','Enter RajatOS'],['demo','Load a project disk'],['tour','Watch the 30-second tour'],['badges','View achievements'],['studio','Change the lighting and sound'],['fixes','Read engineering notes'],['about','Meet Rajat'],['role','Browse by job role'],['projects','Explore all eight projects'],['skills','See the technical stack'],['research','Read about the IDCIoT paper'],['resume','Open or save the PDF'],['contact','Email and social links'],['pass','Make a pixel pass'],['play','Launch Packet Drop'],['clear','Clear the screen'],['reset','Forget your name and history'],['exit','Close the terminal']
- ].map(([c,m])=>'<button data-run="'+c+'">'+c+'</button><span>'+m+'</span>').join('')+'</div><p class="termNote">Try “projects Python”, “role cloud” or “name Maya”. Use T from the homepage to open this window.</p>'
+ ].map(([c,m])=>'<button data-run="'+c+'">'+c+'</button><span>'+m+'</span>').join('')+'</div><p class="termNote">Try “What failed during deployment?”, “role cloud” or “name Maya”. Use T from the homepage to open this window.</p>'
 }
 function block(cmd){
  const b=document.createElement('section');b.className='termBlock';
@@ -93,6 +97,12 @@ function run(input){
  const c=text.toLowerCase().replace(/[?!]+$/,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
  line.value='';draft='';history.push(text);if(history.length>60)history.shift();index=history.length;
  fx(580,.052,.06,380);
+ const explore=({__proto__:null,'why-hire-rajat':'brief','why hire rajat':'brief','simulate interview':'interview','interview':'interview','unlock secrets':'kit','secrets':'kit','motherboard':'board','bios':'bios','void':'void','architecture':'map','architecture nourishnet':'show-0','architecture fraudlens':'show-1','architecture fraudlens ai':'show-1','architecture energy':'show-2'})[c];
+ const response= /^(what|why |how|who |did |tell me)/.test(c) ? (
+ /fraudlens|aws|deploy/.test(c) ? (/fail|memory|install|issue/.test(c)?'answer-1':'answer-0'):
+ /forecast|nourishnet|surplus|energy|feedify|fairness/.test(c) ? (/energy|time split/.test(c)?'answer-4':/feedify|fairness/.test(c)?'answer-3':'answer-2'):''):'';
+ if(response){win.close();window.dispatchEvent(new CustomEvent('rp:open',{detail:response}));return}
+ if(explore){win.close();window.dispatchEvent(new CustomEvent('rp:open',{detail:explore}));return}
  if(c==='exit'||c==='quit'){win.close();return}
  if(c==='mountain'){win.close();window.dispatchEvent(new Event('world:switch'));return}
  if(c==='clear'||c==='reset'||c==='home'){wipe(c==='reset');liveFocus();return}
@@ -217,7 +227,11 @@ function pass(box){
   do{g.font='700 '+fontSize+'px Title, sans-serif';fontSize-=2}while(g.measureText(localName).width>553&&fontSize>27)
   g.fillText(localName,383,217,551);
   g.fillStyle=orange;g.font='30px Mono, monospace';g.fillText('Pixel guest · '+String(variant+1).padStart(3,'0'),385,278);
-  g.fillStyle=butter;g.font='25px Mono, monospace';g.fillText('Rajat Pandey',385,382);g.fillText('Chennai, IN',385,416);
+  g.fillStyle=butter;g.font='22px Mono, monospace';
+  const scores=window.visitorStats?.();
+  g.fillText('Packet '+(scores?.packet||0)+' / Ski '+(scores?.ski||0),385,375,276);
+  g.fillText((scores?.total||0)+' discoveries',385,414,276);
+  g.font='18px Mono, monospace';g.fillText('Rajat Pandey',385,329);
   for(let n=0;n<44;n++){g.fillRect(675+n*6,353,1+((n*13+variant)%5),64)}
   preview.alt='Pixel pass for '+localName;preview.src=card.toDataURL('image/png');
   save.href=preview.src;save.download='Byte-Pass-'+(variant+1)+'.png'

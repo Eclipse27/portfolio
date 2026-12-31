@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Lost signal · Rajat Pandey</title>
+    <link rel="icon" href="/machine/icon.png" />
+    <style>
+      @font-face {
+        font-family: pixel;
+        src: url(/machine/fonts/RP27.woff);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #100d0a;
+        color: #fff3e4;
+        display: grid;
+        place-items: center;
+        min-height: 100svh;
+        text-align: center;
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-image:
+          radial-gradient(#ffa35623 1px, transparent 1.5px),
+          radial-gradient(ellipse at 50% 33%, #48250f, transparent 60%);
+        background-size:
+          26px 26px,
+          100% 100%;
+      }
+      main {
+        padding: 28px;
+      }
+      small {
+        color: #ffb769;
+        font: 14px monospace;
+        letter-spacing: 0.13em;
+      }
+      h1 {
+        margin: 20px 0 0;
+        font:
+          clamp(98px, 19vw, 220px)/1 pixel,
+          monospace;
+        text-shadow: 0 0.07em #623918;
+      }
+      h1 img {
+        display: inline-block;
+        width: 1.14em;
+        vertical-align: bottom;
+        margin: 0 -0.1em;
+        animation: drift 6s ease-in-out infinite alternate;
+      }
+      h2 {
+        font-size: clamp(28px, 5vw, 52px);
+        letter-spacing: -0.04em;
+        margin: 32px 0 10px;
+      }
+      p {
+        color: #dacabb;
+        margin: 0 auto 28px;
+        line-height: 1.55;
+      }
+      a {
+        display: inline-block;
+        padding: 15px 20px;
+        border: 1px solid #ffb769;
+        border-radius: 12px;
+        text-decoration: none;
+        color: #ffcd99;
+        font-weight: 600;
+        margin: 5px;
+      }
+      a:first-child,
+      a:hover {
+        background: #ffb769;
+        color: #100d0a;
+      }
+      a:focus-visible {
+        outline: 3px solid white;
+        outline-offset: 3px;
+      }
+      @keyframes drift {
+        from {
+          transform: translateY(-6%) rotate(-9deg);
+        }
+        to {
+          transform: translateY(4%) rotate(9deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        h1 img {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <small>RP–27 / LOST SIGNAL</small>
+      <h1 aria-label="404">4<img src="/machine/byte.webp" alt="" />4</h1>
+      <h2>Off the map.</h2>
+      <p>Byte couldn’t find that page. Pick a way back.</p>
+      <nav><a href="/byte">Byte Machine →</a><a href="/mountain">Mountain Mode →</a></nav>
+    </main>
+  </body>
+</html>

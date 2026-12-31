@@ -2,6 +2,7 @@
   "rewrites": [
     { "source": "/byte", "destination": "/index.html" },
     { "source": "/mountain", "destination": "/mountain.html" },
-    { "source": "/projects/:slug", "destination": "/mountain.html" }
+    { "source": "/projects/nourishnet", "destination": "/mountain.html" },
+    { "source": "/projects/fraudlens", "destination": "/mountain.html" }
   ]
 }

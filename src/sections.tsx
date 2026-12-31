@@ -1,5 +1,6 @@
 import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Alpine from './components/Alpine';
 import Avatar from './components/Avatar';
 import Climbers from './components/Climbers';
 import CrevasseRig from './components/CrevasseRig';
@@ -22,6 +23,7 @@ export function Hero() {
   return (
     <section id="home" className="hero">
       <Mountains />
+      <Alpine />
       <div className="hero-inner container">
         <div className="hero-copy">
           <motion.div className="hero-chip" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.6 }}>
@@ -52,6 +54,7 @@ export function Hero() {
           <motion.div className="hero-ctas" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.4, duration: 0.8 }}>
             <a href="#projects" className="btn btn-solid" data-cursor="climb">See my work <Arrow /></a>
             <a href="#contact" className="btn btn-ghost" data-cursor="hello">Say hello</a>
+            <button className="rp-hire" data-rp="brief" data-cursor="hire">I’m hiring ↗</button>
             <Socials />
           </motion.div>
         </div>
@@ -192,6 +195,10 @@ export function Skills() {
         </svg>
       </Hidden>
       <SectionHead alt={alt('skills')} kicker="Skills" title={<>What I <em>work with</em></>} />
+      <button id="rp-usb" data-rp="drive" data-cursor="pick up" aria-label="Recover frozen USB">
+        <svg viewBox="0 0 46 26" width="48" aria-hidden="true"><path fill="#d8eeff" d="M2 6h18v14H2z"/><path fill="#517391" d="M6 8h4v3H6zm0 7h4v3H6z"/><path fill="#88c6ec" d="M14 2h25l5 5v13l-5 4H14z"/><path fill="none" stroke="white" strokeWidth="1.8" d="M29 5v16m-7-12 14 8m-14 0 14-8"/></svg>
+        Frozen USB
+      </button>
       <div className="gear-grid">
         {SKILLS.map((g, gi) => (
           <Reveal key={g.group} delay={gi * 0.08} className="gear-card">
@@ -416,10 +423,12 @@ export function Contact() {
           </button>
         </Reveal>
       </div>
+      <button id="rp-plant" data-rp="flag" data-cursor="claim">Plant your flag ⚑</button>
       <div className="summit-peak" aria-hidden>
         <motion.svg className="summit-flag" viewBox="0 0 40 60" style={{ y: flagY }}>
           <path d="M6 58V4" stroke="#F5FAFF" strokeWidth="2.5" strokeLinecap="round" />
-          <path className="flag-cloth" d="M7 5h24l-6 7 6 7H7z" fill="#F4A86E" />
+          <path className="flag-cloth" d="M7 4h32l-5 9 5 9H7z" fill="#F4A86E" />
+          <text id="rp-initials" x="21" y="16" textAnchor="middle" fontSize="10" fontWeight="800" fill="#371804" />
         </motion.svg>
         <Climbers />
         <svg viewBox="0 0 1600 300" preserveAspectRatio="none">

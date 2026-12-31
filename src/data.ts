@@ -135,3 +135,11 @@ export const CAMPS = [
   { id: 'resume', label: 'Resume', alt: 5600 },
   { id: 'contact', label: 'Summit', alt: 6200 },
 ] as const;
+
+// Optional explorer stories.
+export const TRANSMISSIONS=[
+ ['Origin','From Chennai','I study cloud computing at SRM in Chennai. When I close my laptop, I want to be somewhere cold and high. That’s why there’s a mountain hiding inside my computer.'],
+ ['First signal','Who gets the food?','In Feedify, two plans could distribute the same amount of food and leave different NGOs empty-handed. That question stayed with me. In NourishNet we added another constraint. Could the van get there in time?'],
+ ['Workshop','A voice called RES','I’ve been experimenting with a personal voice assistant. The interesting part is the gap between hearing a request and deciding what to do. I’m still working on how natural that conversation feels.'],
+ ['Next orbit','When the network fails','I want to build cloud services that handle a lost connection gracefully. SmartKhet made the question concrete. If the internet goes down, should a farm have to wait to water its crops?']
+];

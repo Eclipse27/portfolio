@@ -159,3 +159,32 @@ export const CASES: Case[] = [
 
 export const caseBySlug = (slug: string) => CASES.find((c) => c.slug === slug);
 export const caseForProject = (name: string) => CASES.find((c) => c.name === name);
+
+// Recruiter summaries and answers based on the case records above.
+export const PROJECT_BRIEFS=[
+ {name:'NourishNet',id:1,stat:'1,867.9 kg',label:'routed in 9 simulations',copy:'I extended my Feedify allocation work into a team project that accounts for food expiry and delivery routes. Our planner held back food if it couldn’t reach an NGO safely.',map:CASES[0].flow,info:[
+ 'A donor lists a batch. A dispatcher matches it with demand, and drivers and NGOs record the hand-offs.',
+ 'Role-specific screens keep dispatch and delivery separate. The web proxy keeps the token out of client-side JavaScript.',
+ 'The API checks permissions and records every QR scan. The custody log links each hand-off to the one before it.',
+ 'The planner allocates stock by need and urgency. A separate verifier checks routes against capacity and remaining shelf life.',
+ 'The route planner uses road distances. A straight line between a kitchen and an NGO can underestimate the trip.']},
+ {name:'FraudLens AI',id:0,stat:'550',label:'synthetic claims audited',copy:'I deployed and monitored the team’s audit system on AWS. I resolved an installation failure on a 1 GB instance and fixed deep links on S3. The AWS deployment is offline.',map:CASES[1].flow,info:[
+ 'A reviewer can follow a flagged claim back to a patient and the checks that triggered the alert.',
+ 'I hosted the React build on S3. Requests to the audit service went through API Gateway.',
+ 'I deployed FastAPI on Elastic Beanstalk. The audit service checked identity and records before showing a verdict.',
+ 'The team used separate models for claims, providers and anomalies. Rules supplied reasons a reviewer could inspect.',
+ 'Eleven tables supported the workflow in AWS. The team could also test it locally with a JSON data store.']},
+ {name:'Energy forecasting',id:3,stat:'0.43 kWh',label:'mean absolute error',copy:'I co-authored our IDCIoT 2026 paper on forecasting energy use. We benchmarked four models on 100,000 records from 500 households.',map:[
+ {label:'Input',nodes:['500 homes','100,000 records']},{label:'Features',nodes:['45 engineered','32 retained']},{label:'Training',nodes:['Random Forest','XGBoost','SVR','LSTM']},{label:'Evaluation',nodes:['Time-aware split','MAE']}],info:[
+ 'The study looked at patterns in smart-home energy consumption across 500 households.',
+ 'We narrowed 45 engineered features down to 32 inputs for forecasting.',
+ 'We compared two tree ensembles, a support vector regressor and a recurrent neural network.',
+ 'Keeping time order matters when predicting future usage. The reported mean absolute error was 0.43 kWh.']}
+];
+export const INTERVIEW=[
+ ['What did you own on FraudLens?','I handled the AWS deployment and monitoring. A teammate worked on the models. I hosted React on S3, deployed FastAPI on Elastic Beanstalk and connected the API through API Gateway.',1],
+ ['Tell me about a deployment failure.','XGBoost needed a 305 MB download. Installation kept failing on a 1 GB instance. I added 2 GB of swap to get past the memory limit. I’d check the install logs and available memory much earlier next time.',1],
+ ['Would you trust your food surplus forecast?','Our operational R² was only 0.097. I wouldn’t dispatch a van on that prediction. We used quantities declared by donors, then checked whether each route left enough time for a safe delivery.',0],
+ ['Why did you measure fairness?','Two plans can move the same weight of food while one leaves a few NGOs with almost nothing. In Feedify, the Gini coefficient fell from 0.725 to 0.600 compared with random allocation on synthetic data.',0],
+ ['Why split forecasting data by time?','The model needs to predict energy use it hasn’t seen yet. A random split could put later patterns in the training data and make the test look easier than real forecasting.',2]
+] as const;

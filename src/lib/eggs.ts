@@ -1,5 +1,8 @@
 // Tiny event hub for easter eggs: toasts, secrets found, snow effects and the ski game.
 export const SECRETS = [
+  { id: 'drive', hint: 'Recover the USB drive frozen near the Skills section.' },
+  { id: 'wish', hint: 'Send a shooting star over base camp.' },
+  { id: 'flag', hint: 'Plant a flag at the summit.' },
   { id: 'passage', hint: 'Travel here from the other world.' },
   { id: 'yeti', hint: 'Something big and furry hides behind the mountains at base camp.' },
   { id: 'snowman', hint: 'Someone built a snowman near the skills.' },
@@ -33,7 +36,7 @@ export function unlock(id: SecretId, title: string, text: string) {
   const isNew = !list.includes(id);
   if (isNew) {
     list.push(id);
-    localStorage.setItem(KEY, JSON.stringify(list));
+    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch { /* Private browsing may block persistence. */ }
     emit('egg:found', list);
   }
   const n = list.length, total = SECRETS.length;

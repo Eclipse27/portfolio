@@ -188,7 +188,7 @@ function updateRun(){
  if(running&&runVisible&&!quiet)runFrame=requestAnimationFrame(runLoop)
 }
 function runLoop(now){
- if(now-lastRun>40){if(lastRun)runTime+=Math.min(.09,(now-lastRun)/1000);drawRunner(runTime);lastRun=now}
+ if(!root.classList.contains('rp-lite')&&now-lastRun>40){if(lastRun)runTime+=Math.min(.09,(now-lastRun)/1000);drawRunner(runTime);lastRun=now}
  runFrame=requestAnimationFrame(runLoop)
 }
 $('[data-runner]').onclick=()=>{if(quiet){drawRunner(runTime+=.18);return}running=!running;updateRun()};
@@ -248,11 +248,11 @@ function complete(){
 function unlock(key){
  if(earned.has(key))return;
  earned.add(key);set('awards',JSON.stringify([...earned]));
- $('#cup').classList.add('fresh');notice('Unlocked   ·   '+table.find(b=>b[0]===key)[1]);fx(610,.17,.05,1240);
+ window.dispatchEvent(new Event('rp:refresh'));$('#cup').classList.add('fresh');notice('Unlocked   ·   '+table.find(b=>b[0]===key)[1]);fx(610,.17,.05,1240);
  if(shelf.open)collection();complete()
 }
 ui.unlock=unlock;
-ui.secret=key=>{found.add(key);set('secrets',JSON.stringify([...found]));complete()};
+ui.secret=key=>{found.add(key);set('secrets',JSON.stringify([...found]));window.dispatchEvent(new Event('rp:refresh'));complete()};
 ui.resume=()=>{unlock('talent');moodFor('yay',3700);celebrate=true;setTimeout(()=>{celebrate=false},120000)};
 ui.view=i=>{
  caseAt=performance.now();
@@ -271,7 +271,7 @@ $$('#list details').forEach((e,i)=>e.addEventListener('toggle',()=>{if(e.open)ui
 function collection(){
  $('#cup').classList.remove('fresh');
  $('#collection').innerHTML='<h3>'+earned.size+' of 6 unlocked</h3>'+table.map(([k,name,hint])=>'<div class="medal '+(earned.has(k)?'got':'')+'"><span>'+icon(earned.has(k)?'cup':'star')+'</span><div><b>'+name+'</b><p>'+hint+(k==='disk'?' '+views.size+' of 8 visited.':'')+'</p></div><small>'+(earned.has(k)?'Earned':'Locked')+'</small></div>').join('')+
- '<h4>Hidden in the machine</h4>'+secrets.map(([k,hint])=>'<p>'+(found.has(k)?'✓ ':'○ ')+hint+'</p>').join('')+'<p class="minor">Progress stays in this browser.</p>';paintIcons()
+ '<h4>Hidden in the machine</h4>'+secrets.map(([k,hint])=>'<p>'+(found.has(k)?'✓ ':'○ ')+hint+'</p>').join('')+'<p class="minor">Progress stays in this browser.</p><button class="btn" data-rp="kit">Both worlds &amp; game scores →</button>';paintIcons()
 }
 // Incident reader.
 const fixes=[

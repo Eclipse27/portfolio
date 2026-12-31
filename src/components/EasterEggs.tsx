@@ -61,7 +61,7 @@ export default function EasterEggs() {
       <Suspense fallback={null}><AnimatePresence>{game && <SkiGame onClose={closeGame} />}</AnimatePresence></Suspense>
       <AnimatePresence>
         {panel && (
-          <motion.div className="secrets" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }}>
+          <motion.div className="secrets" data-lenis-prevent="" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }}>
             <div className="secrets-head">
               <strong>Secrets</strong>
               <span className="mono">{found.length}/{SECRETS.length}</span>
@@ -76,8 +76,9 @@ export default function EasterEggs() {
               ))}
             </ul>
             <button className="btn btn-ghost sm" onClick={() => { setPanel(false); setGame(true); }}>Play Ski Run</button>
+            <button className="secrets-reset" onClick={() => { setPanel(false); emit('rp:open','kit'); }}>Both worlds</button>
             {found.length > 0 && (
-              <button className="secrets-reset" onClick={() => { localStorage.removeItem('rp-secrets'); setFound([]); toast('Secrets reset', 'Happy hunting, again.'); }}>reset</button>
+              <button className="secrets-reset" onClick={() => { localStorage.removeItem('rp-secrets'); localStorage.removeItem('rp-drive'); localStorage.removeItem('rp-flag'); emit('rp:refresh'); setFound([]); toast('Secrets reset', 'Happy hunting, again.'); }}>reset</button>
             )}
           </motion.div>
         )}

@@ -80,6 +80,7 @@ export default function Snow() {
 
     const tick = () => {
       if (reduce) return;
+      if (document.documentElement.classList.contains('rp-lite')) { raf = requestAnimationFrame(tick); return; }
       t += 1;
       if (storm > 0) storm--;
       wind += ((Math.sin(t / 400) * 0.3 + mouse.vx * 0.002 + (storm > 0 ? 4.5 : 0)) - wind) * 0.02;

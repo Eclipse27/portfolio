@@ -11,9 +11,9 @@ import { describe, getWeather, joke } from '../lib/weather';
 type Line = { kind: 'in' | 'out' | 'err'; body: ReactNode; cwd?: string };
 
 const SECTIONS: Record<string, string> = { home: 'home', about: 'about', journey: 'journey', skills: 'skills', projects: 'projects', resume: 'resume', summit: 'contact', contact: 'contact' };
-const COMMANDS = ['byte', 'help', 'whoami', 'about', 'ls', 'open', 'resume', 'skills', 'contact', 'socials', 'cd', 'weather', 'date', 'snow', 'ski', 'avalanche', 'sound', 'secrets', 'echo', 'history', 'clear', 'exit'];
+const COMMANDS = ['why-hire-rajat','architecture nourishnet','architecture fraudlens','architecture energy','simulate interview','coffee','experience','sudo hire rajat','unlock secrets','void','byte', 'help', 'whoami', 'about', 'ls', 'open', 'resume', 'skills', 'contact', 'socials', 'cd', 'weather', 'date', 'snow', 'ski', 'avalanche', 'sound', 'secrets', 'echo', 'history', 'clear', 'exit'];
 
-const A = ({ href, children }: { href: string; children: ReactNode }) => <a href={href} target={href.startsWith('/') ? undefined : '_blank'} rel="noreferrer">{children}</a>;
+const A = ({ href, children }: { href: string; children: ReactNode }) => <a href={href} target={href.startsWith('/') ? '_top' : '_blank'} rel="noreferrer">{children}</a>;
 
 export default function Terminal() {
   const [open, setOpen] = useState(false);
@@ -70,7 +70,11 @@ export default function Terminal() {
     hist.current = [cmd, ...hist.current].slice(0, 50); hi.current = -1;
     const [name, ...args] = cmd.split(/\s+/);
     const arg = args.join(' ');
+    const explore = new Map([['why-hire-rajat','brief'],['sudo hire rajat','brief'],['architecture','map'],['architecture nourishnet','show-0'],['architecture fraudlens','show-1'],['architecture energy','show-2'],['simulate interview','interview'],['unlock secrets','kit'],['void','void']]).get(cmd.toLowerCase());
+    if(explore){setOpen(false);emit('rp:open',explore);return}
     switch (name.toLowerCase()) {
+      case 'coffee': return print(out('One hot coffee at base camp. Your fingers can type again.'));
+      case 'experience': goTo('journey'); return;
       case 'help':
         return print(out(
           <div className="term-grid">
@@ -80,7 +84,7 @@ export default function Terminal() {
               ['skills', 'what I work with'], ['contact', 'email (copied for you)'], ['socials', 'GitHub, LinkedIn'],
               ['cd <section>', 'climb to a section · cd summit'], ['weather', 'live at base camp'], ['date', 'time in Chennai'],
               ['snow · ski · avalanche', 'you know you want to'], ['sound on|off', 'mountain wind'], ['secrets', 'how many have you found?'],
-              ['byte', 'switch to Byte Machine'],
+              ['byte', 'switch to Byte Machine'], ['why-hire-rajat · simulate interview', 'hiring overview and Q&A'], ['architecture nourishnet', 'explore the pipeline'], ['unlock secrets', 'both worlds and scores'],
               ['clear · exit', 'tidy up · close (Esc works too)'],
             ].map(([c, d]) => <div key={c}><b>{c}</b><span>{d}</span></div>)}
           </div>,
@@ -104,7 +108,7 @@ export default function Terminal() {
         const c = CASES.find((x) => x.name === p.name);
         const href = c ? `/projects/${c.slug}` : p.live || p.repo;
         if (!href) return print(err('that one has no link yet'));
-        if (c) window.location.href = href; else window.open(href, '_blank');
+        if (c) window.open(href,'_top'); else window.open(href, '_blank');
         return print(out(<>Opening {p.name} → <A href={href}>{href.replace('https://', '')}</A></>));
       }
       case 'resume':
@@ -173,7 +177,7 @@ export default function Terminal() {
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     e.stopPropagation();
-    if (e.key === 'Enter') { run(value); setValue(''); }
+    if (e.key === 'Enter') { e.preventDefault(); run(value); setValue(''); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); const h = hist.current; if (!h.length) return; hi.current = Math.min(h.length - 1, hi.current + 1); setValue(h[hi.current]); }
     else if (e.key === 'ArrowDown') { e.preventDefault(); hi.current = Math.max(-1, hi.current - 1); setValue(hi.current < 0 ? '' : hist.current[hi.current]); }
     else if (e.key === 'Tab') {

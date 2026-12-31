@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 import { JOURNEY, PROFILE, PROJECTS, SKILLS, ACHIEVEMENTS } from './src/data.ts'
@@ -8,7 +9,13 @@ import type { Connect } from 'vite'
 const SITE = 'https://rajatpandey.is-a.dev'
 const routes: Connect.NextHandleFunction = (req, _res, next) => {
   const path = req.url?.split('?')[0] || '/'
-  if (/^\/(mountain\/?|projects\/[\w-]+\/?)$/.test(path)) req.url = '/mountain.html'
+  if (path === '/mountain' || path === '/mountain/' || CASES.some(c=>path.replace(/\/$/,'')==='/projects/'+c.slug)) req.url = '/mountain.html'
+  else if(req.headers.accept?.includes('text/html') && !['/', '/index.html','/mountain.html','/byte','/byte/'].includes(path) && !path.includes('.')){
+    _res.statusCode=404
+    _res.setHeader('Content-Type', 'text/html; charset=utf-8')
+    _res.end(readFileSync('public/404.html'))
+    return
+  }
   if (/^\/byte\/?$/.test(path)) req.url = '/index.html'
   next()
 }
